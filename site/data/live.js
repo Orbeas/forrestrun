@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T16:54:38.687Z",
+ "updated": "2026-12-19T18:54:29.309Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -13,7 +13,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "61 places sur 300"
+     "58 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -32,7 +32,7 @@ window.LIVE={
     [
      "Relais du volcan · 2,5 km",
      "—",
-     "419 places sur 490"
+     "418 places sur 490"
     ]
    ]
   },
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "249 places sur 800"
+     "248 places sur 800"
     ]
    ]
   },
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "277 places sur 300"
+     "276 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "323 places sur 400"
+     "322 places sur 400"
     ]
    ]
   },
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "1 028 places sur 1 500"
+     "1 026 places sur 1 500"
     ]
    ]
   },
@@ -143,7 +143,7 @@ window.LIVE={
     [
      "Course des amoureux · 9 km",
      "17 €",
-     "200 places sur 400"
+     "189 places sur 400"
     ]
    ]
   },
@@ -164,7 +164,7 @@ window.LIVE={
     [
      "10km solo - Foulées des amoureux · 10 km",
      "19 € (ou 17 €)",
-     "59 places sur 100"
+     "58 places sur 100"
     ],
     [
      "5km solo - Foulées des amoureux · 5 km",
@@ -231,7 +231,7 @@ window.LIVE={
     [
      "5km - Les foulées de la Plaine des Palmistes · 5 km",
      "12 € (ou 10 €)",
-     "278 places sur 300"
+     "277 places sur 300"
     ],
     [
      "10km - Les foulées de la Plaine des Palmistes · 10 km",
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "508 places sur 650"
+     "507 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -562,7 +562,7 @@ window.LIVE={
     [
      "10 Km de l'ADH",
      "20 €, jusqu'au 21 févr.",
-     "317 places sur 350"
+     "315 places sur 350"
     ],
     [
      "Semi Marathon",
@@ -583,7 +583,7 @@ window.LIVE={
     [
      "10 Km de l'ADH",
      "20 €, jusqu'au 21 févr.",
-     "317 places sur 350"
+     "315 places sur 350"
     ],
     [
      "Semi Marathon",
@@ -782,12 +782,20 @@ window.LIVE={
    "st": "full"
   }
  },
- "unmatched": [],
+ "unmatched": [
+  {
+   "source": "SportPro",
+   "title": "La GRANDE TRAVERSEE DE MAYOTTE",
+   "date": "vendredi 11 juin 2027",
+   "url": "https://www.sportpro.re/courses/02227-la-grande-traversee-de-mayotte-/"
+  }
+ ],
  "log": [
   "sportpro : ok",
   "chrono : ok",
   "alekour : ok",
   "utoi : ok",
+  "échec https://www.topchrono.run/evenements/la-boucle-infernale-2027/ : HTTP 403",
   "topchrono : ok",
   "complets : ok",
   "chronorun : ok"
