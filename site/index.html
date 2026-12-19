@@ -2232,26 +2232,74 @@ const nrmN=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const meKey=()=>{const P=ME.pro||{};return P.ln&&P.fn&&P.by?nrmN(P.ln)+'|'+nrmN(P.fn)+'|'+P.by:''};
 const rj=async(path)=>{const r=await fetch(RELAIS()+path);const j=await r.json().catch(()=>({error:'réponse illisible'}));if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j};
 let FIND=null;
+/* catégorie FFA à une date (saison du 1er sept. au 31 août), pour écarter les homonymes */
+const catAt=(by,dt)=>{const d=new Date(dt||Date.now()),y=d.getFullYear()+(d.getMonth()>=8?1:0),a=y-(+by),c=FCATS.find(([m])=>a>=m);return c?c[1]:'EA'};
+const catCode=t=>{const m=/(?:^|[^A-Z])(BE|MI|CA|JU|ES|SE|M10|M[0-9]|EA|PO)(?:[HFM]|[^A-Z0-9]|$)/.exec(String(t||'').toUpperCase());return m?m[1]:''};
+const catOk=(t,by,dt)=>{const c=catCode(t);if(!c||!dt)return true;const d=new Date(dt);return [catAt(by,d),catAt(+by+1,d),catAt(+by-1,d)].includes(c)};
+const hasTok=(t,w)=>{const T=' '+nrmN(t)+' ',W=nrmN(w);return !!W&&T.includes(' '+W+' ')};
+let PDFJS=null;
+async function pdfLib(){if(PDFJS)return PDFJS;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=()=>ko(new Error('lecteur PDF indisponible'));document.head.appendChild(s)});
+  PDFJS=window.pdfjsLib;PDFJS.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return PDFJS}
+async function pdfLines(u){const L=await pdfLib();const buf=await fetch(RELAIS()+'/pdf?u='+encodeURIComponent(u)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()});
+  const doc=await L.getDocument({data:buf}).promise,out=[];
+  for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent();const rows=[];
+    for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const y=it.transform[5];let r=rows.find(z=>Math.abs(z.y-y)<=2.5);if(!r){r={y,c:[]};rows.push(r)}r.c.push([it.transform[4],s])}
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.c.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' | ')))}
+  return out}
 async function findResults(y0,y1){const key=meKey();if(!key||!RELAIS()||FIND)return;const P=ME.pro;
   const sc=ME.scan[key]||(ME.scan[key]={ids:[]});const done=new Set(sc.ids),ign=new Set(ME.ign);
+  const fn=nrmN(P.fn).split(' ')[0],yb=String(P.by),inY=d=>{const y=+String(d||'').slice(0,4);return y>=y0&&y<=y1};
   FIND={n:0,tot:0,msg:'Liste des épreuves…',stop:false,err:0};renderMsp();
-  let eps=[];for(let y=y1;y>=y0;y--){try{const j=await rj('/sportpro/annee?y='+y);j.ep.forEach(e=>{e.y=y;eps.push(e)})}catch(e){FIND.err++}if(FIND.stop)break;FIND.msg=`Liste des épreuves : ${eps.length}…`;renderMsp()}
-  const todo=eps.filter(e=>!done.has(e.id));FIND.tot=todo.length;FIND.msg='';
-  const meta=Object.fromEntries(eps.map(e=>[e.id,e]));const fn=nrmN(P.fn),yb=String(P.by);
-  const batches=[];for(let i=0;i<todo.length;i+=6)batches.push(todo.slice(i,i+6));
-  const work=async()=>{while(batches.length&&!FIND.stop){const b=batches.shift();
-    try{const j=await rj('/sportpro/cherche?ids='+b.map(e=>e.id).join(',')+'&s='+b.map(e=>e.s).join(',')+'&nom='+encodeURIComponent(P.ln));
-      j.res.forEach(x=>{if(x.err)return;sc.ids.push(x.id);const e=meta[x.id]||{};
-        x.rows.forEach(r=>{const c=r.c,yi=c.findIndex(v=>/^(19|20)\d\d$/.test(v));if(yi<0||c[yi]!==yb)return;
-          if(!c.some(v=>nrmN(v)===fn||nrmN(v).startsWith(fn+' ')||nrmN(v).split(' ').includes(fn)))return;
-          const st=/^\d+$/.test(c[0])?'':c[0];if(/partant/i.test(st))return;
-          const g=(c.find(v=>/^[♂♀]/.test(v))||'').replace(/^[♂♀]\s*/,''),ct=(c.find(v=>/^[A-Z0-9]{2,4}[HF](\s+\d+)?$/.test(v))||r.cat||'').split(/\s+/);
-          const tm=c.find(v=>/^\d{1,3}:\d\d(:\d\d)?/.test(v))||'';
-          const dt=(e.d||'').split('/').reverse().join('-');
-          const f={id:x.id,url:x.url,cn:x.title||e.t,dt,km:parseFloat(String(e.km).replace(',','.'))||'',tm,rg:st?'':c[0],rgN:x.total||'',rs:g,ct:ct[0]||'',rc:ct[1]||'',dnf:/aband|dnf/i.test(st)};
-          if(!ME.found.some(o=>o.id===f.id&&o.tm===f.tm)&&!ign.has(f.id))ME.found.push(f)})})}
-    catch(e){FIND.err++}
-    FIND.n+=b.length;meSave();if(mspTab==='resultats')renderMsp()}};
+  const push=f=>{if(ign.has(f.id)||ME.found.some(o=>o.id===f.id&&o.tm===f.tm))return;ME.found.push(f)};
+  const tick=k=>{FIND.n+=k;meSave();if(mspTab==='resultats')renderMsp()};
+  const jobs=[];// chaque tâche lit quelques classements
+  /* 1. SportPro */
+  let eps=[];for(let y=y1;y>=y0;y--){try{const j=await rj('/sportpro/annee?y='+y);j.ep.forEach(e=>{e.y=y;eps.push(e)})}catch(e){FIND.err++}if(FIND.stop)break}
+  const meta=Object.fromEntries(eps.map(e=>[e.id,e]));const todo=eps.filter(e=>!done.has(e.id));
+  for(let i=0;i<todo.length;i+=6){const b=todo.slice(i,i+6);jobs.push({k:b.length,run:async()=>{const j=await rj('/sportpro/cherche?ids='+b.map(e=>e.id).join(',')+'&s='+b.map(e=>e.s).join(',')+'&nom='+encodeURIComponent(P.ln));
+    j.res.forEach(x=>{if(x.err)return;sc.ids.push(x.id);const e=meta[x.id]||{};
+      x.rows.forEach(r=>{const c=r.c,yi=c.findIndex(v=>/^(19|20)\d\d$/.test(v));if(yi<0||c[yi]!==yb)return;
+        if(!c.some(v=>nrmN(v)===fn||nrmN(v).startsWith(fn+' ')||nrmN(v).split(' ').includes(fn)))return;
+        const st=/^\d+$/.test(c[0])?'':c[0];if(/partant/i.test(st))return;
+        const g=(c.find(v=>/^[♂♀]/.test(v))||'').replace(/^[♂♀]\s*/,''),ct=(c.find(v=>/^[A-Z0-9]{2,4}[HF](\s+\d+)?$/.test(v))||r.cat||'').split(/\s+/);
+        const tm=c.find(v=>/^\d{1,3}:\d\d(:\d\d)?/.test(v))||'';const dt=(e.d||'').split('/').reverse().join('-');
+        push({id:x.id,src:'SportPro',url:x.url,cn:x.title||e.t,dt,km:parseFloat(String(e.km).replace(',','.'))||'',tm,rg:st?'':c[0],rgN:x.total||'',rs:g,ct:ct[0]||'',rc:ct[1]||'',dnf:/aband|dnf/i.test(st)})})})}})}
+  /* 2. Chronométrage.com (index des épreuves réunionnaises tenu à jour chaque nuit) */
+  FIND.msg='Liste Chronométrage.com…';renderMsp();
+  try{const ix=await fetch('data/resultats-index.json',{cache:'no-cache'}).then(r=>r.json());const cals=[];
+    Object.entries(ix.chrono||{}).forEach(([slug,e])=>(e.cals||[]).forEach(([id,t,d])=>{if(inY(d||e.d)&&!done.has('dag:'+id))cals.push({id:String(id),t,d:d||e.d,slug,n:e.n})}));
+    const cm=Object.fromEntries(cals.map(c=>[c.id,c]));
+    for(let i=0;i<cals.length;i+=4){const b=cals.slice(i,i+4);jobs.push({k:b.length,run:async()=>{const j=await rj('/dag/cherche?ids='+b.map(c=>c.id).join(',')+'&nom='+encodeURIComponent(P.ln));
+      j.res.forEach(x=>{if(x.err)return;sc.ids.push('dag:'+x.id);const c=cm[x.id]||{};
+        x.rows.forEach(r=>{if(!hasTok(r.nm,fn)||!catOk(r.cat,yb,c.d))return;if(P.sx&&r.sx&&r.sx!==(P.sx==='F'?'F':'H'))return;
+          push({id:'dag:'+x.id,src:'Chronométrage.com',url:`https://chronometrage.com/eventResults/${c.slug}?qCalendrierId=${x.id}`,cn:c.n+(c.t&&nrmN(c.t)!==nrmN(c.n)?' · '+c.t:''),dt:c.d,km:'',tm:r.tm,rg:r.rg,rgN:x.total||'',rs:r.rs,ct:r.cat,rc:r.rc,dnf:r.dnf})})})}})}}
+  catch(e){FIND.err++}
+  /* 3. Chrono Run 974 */
+  FIND.msg='Liste Chrono Run 974…';renderMsp();
+  try{const L=(await rj('/chronorun/liste')).ev.filter(e=>inY(e.d)&&!done.has('cr:'+e.id));const cm=Object.fromEntries(L.map(e=>[e.id,e]));
+    for(let i=0;i<L.length;i+=6){const b=L.slice(i,i+6);jobs.push({k:b.length,run:async()=>{const j=await rj('/chronorun/cherche?ids='+b.map(e=>e.id).join(',')+'&nom='+encodeURIComponent(P.ln));
+      j.res.forEach(x=>{if(x.err)return;sc.ids.push('cr:'+x.id);const e=cm[x.id]||{};
+        (x.tables||[]).forEach(T=>{const H=T.head.map(h=>nrmN(h)),ix=f=>H.findIndex(f);
+          const iN=ix(h=>h==='nom'||h==='nom prenom'),iP=ix(h=>h==='prenom'),iT=ix(h=>/^(temps|chrono|temps reel|temps officiel)/.test(h)),iR=ix(h=>/^(scratch|clt|clt scratch|rang|place|classement)$/.test(h)),iC=ix(h=>/clt cat|cat/.test(h)),iS=ix(h=>/clt sexe/.test(h));
+          T.rows.forEach(c=>{const nm=(c[iN]||'')+' '+(iP>=0?c[iP]:'');if(!hasTok(nm,fn)&&!hasTok(c.join(' '),fn))return;
+            const cc=String(iC>=0?c[iC]:'').split(/\s+/),cat=cc.find(v=>catCode(v))||'',rc=cc.find(v=>/^\d+$/.test(v))||'';if(!catOk(cat,yb,e.d))return;
+            const tm=(iT>=0?c[iT]:c.find(v=>/^\d{1,2}:\d\d:\d\d/.test(v))||'').replace(/\.\d+$/,''),rg=String(iR>=0?c[iR]:'');
+            push({id:'cr:'+x.id,src:'Chrono Run 974',url:x.url,cn:x.title.replace(/^R[ée]sultats?\s+(des?\s+|du\s+)?/i,'')+(T.cap&&x.tables.length>1?' · '+T.cap:''),dt:e.d,km:'',tm,rg:/^\d+$/.test(rg)?rg:'',rgN:T.total,rs:(String(iS>=0?c[iS]:'').match(/\d+/)||[''])[0],ct:cat,rc,dnf:!/^\d+$/.test(rg)&&/ab|dnf|nc/i.test(rg)})})})})}})}}
+  catch(e){FIND.err++}
+  /* 4. Top Chrono et Rando Run OI : classements PDF lus dans ce navigateur */
+  FIND.msg='Liste Top Chrono et Rando Run OI…';renderMsp();
+  for(const [route,src] of [['/topchrono/liste','Top Chrono'],['/randorun/liste','Rando Run OI']]){
+    try{const L=(await rj(route)).ev.filter(e=>inY(e.d)&&!done.has('pdf:'+e.u));
+      L.forEach(e=>jobs.push({k:1,run:async()=>{const lines=await pdfLines(e.u);sc.ids.push('pdf:'+e.u);
+        let tot=0;lines.forEach(l=>{const m=/^\s*(\d{1,5})\s*[.)°]?\s*(\||$)/.exec(l);if(m)tot=Math.max(tot,+m[1])});
+        const ln=nrmN(P.ln);lines.forEach(l=>{const n=' '+nrmN(l)+' ';if(!n.includes(' '+ln+' ')||!hasTok(l,fn))return;
+          const cells=l.split(' | '),cat=cells.find(v=>catCode(v)&&/^[(\d°)\s]*[A-Z]{2}\d{0,2}[A-Z]?(\/\d+)?$/.test(v.trim()))||'';if(!catOk(cat,yb,e.d.length>4?e.d:e.d+'-06-30'))return;
+          const rg=(/^\s*(\d{1,5})\s*[.)°]?$/.exec(cells[0])||[])[1]||'',tm=(l.match(/\b\d{1,2}[:h]\d\d[:'’]\d\d\b/)||[''])[0];
+          const rc=((/\((\d+)°?\)/.exec(cat))||[])[1]||'',rs=((/\b[MFH]\s*\((\d+)\.?\)/.exec(l))||[])[1]||'';
+          push({id:'pdf:'+e.u,src,url:e.u,cn:e.t+(e.f?' · '+e.f.replace(/^\d{4} \d\d \d\d /,'').replace(/\b(clt|classement)\b\.?\s*/ig,'').trim():''),dt:e.d.length>4?e.d:'',km:'',tm,rg,rgN:tot||'',rs,ct:catCode(cat),rc,dnf:/abandon|\bdnf\b|\bab\b/i.test(l)&&!tm})})}}))}
+    catch(e){FIND.err++}}
+  FIND.tot=jobs.reduce((a,j)=>a+j.k,0);FIND.msg='';renderMsp();
+  const work=async()=>{while(jobs.length&&!FIND.stop){const j=jobs.shift();try{await j.run()}catch(e){FIND.err++}tick(j.k)}};
   await Promise.all([work(),work(),work()]);
   const nf=ME.found.length;FIND=null;meSave();renderMsp();return nf}
 async function readUtmb(silent){const u=ME.links.utmb;if(!u||!RELAIS())return null;
@@ -2334,14 +2382,14 @@ function renderMsp(){const el=document.getElementById('msp');if(!el)return;
     const fl=ME.found.filter(f=>!added.has(f.url+'#'+f.tm));
     let h=`<section class="mfind"><h4>🔎 Retrouver mes résultats à La Réunion</h4>`;
     if(!key)h+=`<p class="mhint">Renseignez votre prénom, votre nom et votre année de naissance dans <button type="button" class="lnk" data-tab="profil">Mon profil</button> : la recherche s'en sert pour vous reconnaître dans les classements.</p>`;
-    else if(!R0)h+=`<p class="mhint">La recherche lit les classements publiés par SportPro. Elle passe par le relais du site : elle fonctionne sur Forrestrun.re une fois le relais installé (adresse à indiquer dans Mon profil › Mes données).</p>`;
+    else if(!R0)h+=`<p class="mhint">La recherche lit les classements publiés par SportPro, Chronométrage.com, Chrono Run 974, Top Chrono et Rando Run OI. Elle passe par le relais du site : elle fonctionne sur Forrestrun.re une fois le relais installé (adresse à indiquer dans Mon profil › Mes données).</p>`;
     else if(FIND)h+=`<div class="mprog"><div style="width:${FIND.tot?Math.round(FIND.n/FIND.tot*100):3}%"></div></div><p class="mhint">${FIND.msg||`${FIND.n} / ${FIND.tot} épreuves lues…`} ${ME.found.length?`· ${ME.found.length} trouvée${ME.found.length>1?'s':''}`:''} <button type="button" class="lnk" data-fstop="1">Arrêter</button></p>`;
-    else h+=`<p class="mhint">Classements SportPro de <b>${esc(P.fn)} ${esc(P.ln)}</b>, né(e) en ${esc(P.by)}. Les épreuves déjà lues ne sont pas relues. La recherche lit les classements publics au moment où vous la lancez ; ce qu'elle trouve reste sur cet appareil.</p><div class="fra"><label class="mmini">de <select data-fy0>${ys.map(y=>`<option${y===nowY-4?' selected':''}>${y}</option>`).join('')}</select></label><label class="mmini">à <select data-fy1>${ys.map(y=>`<option>${y}</option>`).join('')}</select></label><button type="button" class="mbtn go" data-find="1">Lancer la recherche</button></div>`;
-    if(fl.length)h+=`<table class="mres mfound"><thead><tr><th>Date</th><th>Épreuve trouvée</th><th>Temps</th><th>Général</th><th>Catégorie</th><th></th></tr></thead><tbody>${fl.sort((a,b)=>String(b.dt).localeCompare(String(a.dt))).map(f=>`<tr><td>${f.dt?esc(new Date(f.dt).toLocaleDateString('fr-FR')):''}</td><td><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cn)}</a></td><td>${f.dnf?'<b class="dnf">Abandon</b>':esc(f.tm)}</td><td>${f.rg?esc(f.rg)+(f.rgN?' / '+esc(f.rgN):''):''}</td><td>${esc(f.ct)}${f.rc?' · '+esc(f.rc)+'e':''}</td><td class="nw"><button type="button" class="mbtn go" data-fadd="${esc(f.id)}|${esc(f.tm)}">C'est moi</button><button type="button" class="lnk" data-fign="${esc(f.id)}">Pas moi</button></td></tr>`).join('')}</tbody></table><p class="mhint"><button type="button" class="lnk" data-faddall="1">Tout ajouter</button></p>`;
+    else h+=`<p class="mhint">Classements de <b>${esc(P.fn)} ${esc(P.ln)}</b>, né(e) en ${esc(P.by)}, chez SportPro, Chronométrage.com, Chrono Run 974, Top Chrono et Rando Run OI (les deux derniers publient des PDF, plus longs à lire). Les épreuves déjà lues ne sont pas relues. La recherche lit les classements publics au moment où vous la lancez ; ce qu'elle trouve reste sur cet appareil.</p><div class="fra"><label class="mmini">de <select data-fy0>${ys.map(y=>`<option${y===nowY-4?' selected':''}>${y}</option>`).join('')}</select></label><label class="mmini">à <select data-fy1>${ys.map(y=>`<option>${y}</option>`).join('')}</select></label><button type="button" class="mbtn go" data-find="1">Lancer la recherche</button></div>`;
+    if(fl.length)h+=`<table class="mres mfound"><thead><tr><th>Date</th><th>Épreuve trouvée</th><th>Temps</th><th>Général</th><th>Catégorie</th><th></th></tr></thead><tbody>${fl.sort((a,b)=>String(b.dt).localeCompare(String(a.dt))).map(f=>`<tr><td>${f.dt?esc(new Date(f.dt).toLocaleDateString('fr-FR')):''}</td><td><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cn)}</a>${f.src?`<small class="fsrc"> · ${esc(f.src)}</small>`:''}</td><td>${f.dnf?'<b class="dnf">Abandon</b>':esc(f.tm)}</td><td>${f.rg?esc(f.rg)+(f.rgN?' / '+esc(f.rgN):''):''}</td><td>${esc(f.ct)}${f.rc?' · '+esc(f.rc)+'e':''}</td><td class="nw"><button type="button" class="mbtn go" data-fadd="${esc(f.id)}|${esc(f.tm)}">C'est moi</button><button type="button" class="lnk" data-fign="${esc(f.id)}">Pas moi</button></td></tr>`).join('')}</tbody></table><p class="mhint"><button type="button" class="lnk" data-faddall="1">Tout ajouter</button></p>`;
     if(ME.links.utmb&&R0){const ur=(ME.utmbRes||[]).filter(r=>!added.has('utmb:'+r.d+':'+r.ra));
       h+=`<p class="mhint">Profil UTMB relié : <button type="button" class="lnk" data-utmbres="1">importer mes résultats UTMB</button> (Grand Raid, courses UTMB Index…).</p>`;
       if(ur.length)h+=`<table class="mres mfound"><tbody>${ur.slice(0,40).map((r,i)=>`<tr><td>${r.d?esc(new Date(r.d).toLocaleDateString('fr-FR')):''}</td><td>${esc(r.ev)} · ${esc(r.ra)}${r.cc==='RE'?' 🇷🇪':''}</td><td>${r.dnf?'<b class="dnf">Abandon</b>':esc(r.tm||'')}</td><td>${r.rg?esc(r.rg)+(r.n?' / '+esc(r.n):''):''}</td><td>${r.idx?'index '+esc(r.idx):''}</td><td><button type="button" class="mbtn go" data-uadd="${i}">Ajouter</button></td></tr>`).join('')}</tbody></table>`}
-    h+=`<p class="mhint">Autres chronométreurs (pas de recherche par coureur) : <a href="https://chronometrage.com/events" target="_blank" rel="noopener">Chronométrage.com</a> · <a href="https://www.topchrono.run/evenements/" target="_blank" rel="noopener">Top Chrono</a> · ajoutez ces résultats avec « + Ajouter une course hors calendrier ».</p></section>`;return h};
+    h+=`<p class="mhint">Pas trouvé ? Grand Raid et autres courses UTMB : reliez votre profil UTMB. Pour le reste, « + Ajouter une course hors calendrier ».</p></section>`;return h};
   if(mspTab==='resultats')body=findBox()+`<div class="mtl"><button type="button" class="mbtn" data-addpast="1">+ Ajouter une course hors calendrier</button></div>${res.length?`<table class="mres"><thead><tr><th>Date</th><th>Course</th><th>Distance</th><th>Temps</th><th>Général</th><th>Sexe</th><th>Catégorie</th><th></th></tr></thead><tbody>${res.map(x=>{const v=x.v;return `<tr><td>${x.dt?esc(new Date(x.dt).toLocaleDateString('fr-FR')):''}</td><td>${esc(x.n||'')}</td><td>${x.km?esc(num(x.km))+' km':''}${x.dp?' · '+esc(Number(x.dp).toLocaleString('fr-FR'))+' m':''}</td><td>${v.dnf?'<b class="dnf">Abandon</b>':esc(v.tm||'')}</td><td>${v.rg?esc(v.rg)+(v.rgN?' / '+esc(v.rgN):''):''}${v.rg&&v.rgN?` <small>(top ${Math.max(1,Math.round(v.rg/v.rgN*100))} %)</small>`:''}</td><td>${esc(v.rs||'')}</td><td>${esc(v.ct||'')}${v.rc?' · '+esc(v.rc)+'e':''}</td><td><button type="button" class="ed" ${x.go!=null?`data-edit="${esc(x.n)}"`:`data-editp="${x.pi}"`}>Modifier</button></td></tr>`}).join('')}</tbody></table>`:'<p class="mev">Aucun résultat. Dans la fiche d’une course, cliquez sur « 🏁 Résultat » pour saisir votre temps et vos classements.</p>'}`;
   if(mspTab==='profil'){const P=ME.pro||{},cat=ffaCat(P.by,P.sx);
     const fld=(k,l,a='')=>`<label>${l}<input data-pro="${k}" value="${esc(P[k]||'')}" ${a}></label>`;

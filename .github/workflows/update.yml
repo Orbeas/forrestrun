@@ -33,11 +33,14 @@ jobs:
       - name: Relever inscriptions, tarifs et places
         run: node scripts/update.mjs
 
+      - name: Index des épreuves Chronométrage.com (sans nom de coureur)
+        run: node scripts/index-resultats.mjs || echo "Index inchangé"
+
       - name: Enregistrer les nouvelles données
         run: |
           git config user.name "mise-a-jour-auto"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data/live.js
+          git add site/data/live.js site/data/resultats-index.json
           git diff --cached --quiet || git commit -m "Données du $(date -u +%Y-%m-%d)"
           git push || echo "Rien à pousser"
 
