@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T12:02:27.477Z",
+ "updated": "2026-12-19T12:42:09.329Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "252 places sur 800"
+     "251 places sur 800"
     ]
    ]
   },
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "278 places sur 300"
+     "277 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "329 places sur 400"
+     "327 places sur 400"
     ]
    ]
   },
@@ -236,7 +236,7 @@ window.LIVE={
     [
      "10km - Les foulées de la Plaine des Palmistes · 10 km",
      "15 € (ou 13 €)",
-     "271 places sur 300"
+     "270 places sur 300"
     ]
    ]
   },
@@ -307,12 +307,12 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "515 places sur 650"
+     "513 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "674 places sur 700"
+     "673 places sur 700"
     ]
    ]
   },
@@ -665,7 +665,7 @@ window.LIVE={
     [
      "La Dégivrée · 20 km",
      "33 €",
-     "366 places sur 500"
+     "365 places sur 500"
     ],
     [
      "Le Relais Ultra givré · 85 km · équipe de 3",
@@ -755,7 +755,7 @@ window.LIVE={
     [
      "Trail du Colorado 2027 · 26 km",
      "40 €",
-     "1 601 places sur 2 000"
+     "1 602 places sur 2 000"
     ]
    ],
    "p": "dès 40 €",
@@ -788,7 +788,6 @@ window.LIVE={
   "chrono : ok",
   "alekour : ok",
   "utoi : ok",
-  "échec https://www.topchrono.run/evenements/la-boucle-infernale-2027/ : HTTP 403",
   "topchrono : ok",
   "complets : ok",
   "chronorun : ok"
