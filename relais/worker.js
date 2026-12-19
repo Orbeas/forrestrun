@@ -179,7 +179,7 @@ async function rroListe() {
   for (const x of j) {
     const c = (x.content.rendered || '').replace(/%3A/gi, ':').replace(/%2F/gi, '/');
     for (const m of c.matchAll(/(https:\/\/www\.randorunoi\.com\/wp-content\/uploads\/(20\d\d)\/\d\d\/([^"'|\s]+?\.pdf))/g)) {
-      const u = m[1]; if (seen.has(u) || !/class|resul|scratch|cwt|cswt|semi|raid|relais|mt|master/i.test(m[3]) || /parcours|reglement|r[eè]glement|plan|profil|horaire/i.test(m[3])) continue;
+      const u = m[1]; if (seen.has(u) || !/class|resul|scratch|cwt|cswt|semi|raid|relais|mt|master/i.test(m[3]) || /parcours|reglement|r[eè]glement|plan|profil|horaire|marmaille/i.test(m[3])) continue;
       seen.add(u);
       const fy = /(20\d\d)/.exec(m[3]), y2 = /(?:^|[^0-9])(1[6-9]|2[0-9])(?:[^0-9]|$)/.exec(m[3].replace(/\.pdf$/i, ''));
       out.push({ u, t: RRO[x.slug] || x.slug, d: fy ? fy[1] : (y2 ? '20' + y2[1] : m[2]), page: x.link, f: m[3].replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ') });

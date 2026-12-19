@@ -2234,7 +2234,7 @@ const rj=async(path)=>{const r=await fetch(RELAIS()+path);const j=await r.json()
 let FIND=null;
 /* catégorie FFA à une date (saison du 1er sept. au 31 août), pour écarter les homonymes */
 const catAt=(by,dt)=>{const d=new Date(dt||Date.now()),y=d.getFullYear()+(d.getMonth()>=8?1:0),a=y-(+by),c=FCATS.find(([m])=>a>=m);return c?c[1]:'EA'};
-const catCode=t=>{const m=/(?:^|[^A-Z])(BE|MI|CA|JU|ES|SE|M10|M[0-9]|EA|PO)(?:[HFM]|[^A-Z0-9]|$)/.exec(String(t||'').toUpperCase());return m?m[1]:''};
+const catCode=t=>{const m=/(?:^|[^A-Z]|[^A-Z][HF])(BE|MI|CA|JU|ES|SE|M10|M[0-9]|EA|PO)(?:[HFM]|[^A-Z0-9]|$)/.exec(' '+String(t||'').toUpperCase());return m?m[1]:''};
 const catOk=(t,by,dt)=>{const c=catCode(t);if(!c||!dt)return true;const d=new Date(dt);return [catAt(by,d),catAt(+by+1,d),catAt(+by-1,d)].includes(c)};
 const hasTok=(t,w)=>{const T=' '+nrmN(t)+' ',W=nrmN(w);return !!W&&T.includes(' '+W+' ')};
 let PDFJS=null;
@@ -2243,7 +2243,8 @@ async function pdfLib(){if(PDFJS)return PDFJS;await new Promise((ok,ko)=>{const 
 async function pdfLines(u){const L=await pdfLib();const buf=await fetch(RELAIS()+'/pdf?u='+encodeURIComponent(u)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()});
   const doc=await L.getDocument({data:buf}).promise,out=[];
   for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent();const rows=[];
-    for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const y=it.transform[5];let r=rows.find(z=>Math.abs(z.y-y)<=2.5);if(!r){r={y,c:[]};rows.push(r)}r.c.push([it.transform[4],s])}
+    for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const t=it.transform,rot=Math.abs(t[1])>Math.abs(t[0]);/* page tournée : les lignes suivent x */
+      const y=rot?-t[4]*Math.sign(t[1]):t[5],x=rot?t[5]*Math.sign(t[1]):t[4];let r=rows.find(z=>Math.abs(z.y-y)<=2.5);if(!r){r={y,c:[]};rows.push(r)}r.c.push([x,s])}
     rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.c.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' | ')))}
   return out}
 async function findResults(y0,y1){const key=meKey();if(!key||!RELAIS()||FIND)return;const P=ME.pro;
@@ -2293,7 +2294,7 @@ async function findResults(y0,y1){const key=meKey();if(!key||!RELAIS()||FIND)ret
       L.forEach(e=>jobs.push({k:1,run:async()=>{const lines=await pdfLines(e.u);sc.ids.push('pdf:'+e.u);
         let tot=0;lines.forEach(l=>{const m=/^\s*(\d{1,5})\s*[.)°]?\s*(\||$)/.exec(l);if(m)tot=Math.max(tot,+m[1])});
         const ln=nrmN(P.ln);lines.forEach(l=>{const n=' '+nrmN(l)+' ';if(!n.includes(' '+ln+' ')||!hasTok(l,fn))return;
-          const cells=l.split(' | '),cat=cells.find(v=>catCode(v)&&/^[(\d°)\s]*[A-Z]{2}\d{0,2}[A-Z]?(\/\d+)?$/.test(v.trim()))||'';if(!catOk(cat,yb,e.d.length>4?e.d:e.d+'-06-30'))return;
+          const cells=l.split(' | '),cat=cells.find(v=>catCode(v)&&/^[(\d°)\s]*[HF]?(?:[A-Z]{2}|M\d{1,2})\d{0,2}[A-Z]?(\/\d+)?$/.test(v.trim()))||'';if(!catOk(cat,yb,e.d.length>4?e.d:e.d+'-06-30'))return;
           const rg=(/^\s*(\d{1,5})\s*[.)°]?$/.exec(cells[0])||[])[1]||'',tm=(l.match(/\b\d{1,2}[:h]\d\d[:'’]\d\d\b/)||[''])[0];
           const rc=((/\((\d+)°?\)/.exec(cat))||[])[1]||'',rs=((/\b[MFH]\s*\((\d+)\.?\)/.exec(l))||[])[1]||'';
           push({id:'pdf:'+e.u,src,url:e.u,cn:e.t+(e.f?' · '+e.f.replace(/^\d{4} \d\d \d\d /,'').replace(/\b(clt|classement)\b\.?\s*/ig,'').trim():''),dt:e.d.length>4?e.d:'',km:'',tm,rg,rgN:tot||'',rs,ct:catCode(cat),rc,dnf:/abandon|\bdnf\b|\bab\b/i.test(l)&&!tm})})}}))}
