@@ -2612,7 +2612,7 @@ function rebirth(){clearPlants();lastPlant=X0;const [px,py]=foot0(),egg=document
     mode='walk';x=X0;dir=1;v=0;bird.classList.remove('fire');place();bird.classList.add('hatch');bird.style.opacity=1;setTimeout(()=>bird.classList.remove('hatch'),1000)},3000);
   setTimeout(()=>{egg.classList.add('gone');setTimeout(()=>egg.remove(),900)},4000)}
 const foot0=()=>{const g=geo();return [g.ox+X0*g.sx,g.oy+yAt(X0)*g.sy]};
-/* tout à gauche : le dodo s'efface, le soleil se couche derrière le Piton des Neiges et projette les rayons du Lo Mahavéli */
+/* sous le Piton des Neiges : le dodo s'efface, le soleil se couche derrière le Piton des Neiges et projette les rayons du Lo Mahavéli */
 const BACK=[[0,210],[80,186],[150,160],[210,128],[262,104],[300,92],[340,70],[372,52],[398,44],[420,50],[452,74],[500,98],[560,112],[610,108],[660,126],[720,140],[790,140],[850,128],[895,116],[918,108],[940,110],[972,124],[1030,150],[1100,172],[1200,190]];
 function snowfall(){const sn=document.getElementById('pdnSnow'),rr=document.getElementById('snR'),sk=[...document.querySelectorAll('#pdnSpk .sk')];const t0=performance.now(),D=7000;
   const g=geo(),n=RM.matches?30:140,W=cv.clientWidth;for(let i=0;i<n;i++){const xv=300+Math.random()*200,dl=Math.random()*5,vy=38+Math.random()*22,ty=g.oy+70*g.sy;parts.push({x:g.ox+xv*g.sx+(Math.random()-.5)*60,y:-8-dl*vy,vx:(Math.random()-.5)*14,vy,r:.8+Math.random()*1.4,c:'#ffffff',life:(ty+8+dl*vy)/vy+Math.random()*.4,t:0,g:0})}
@@ -3171,7 +3171,7 @@ function drawWhales(ctx,dt,now){whales=whales.filter(w=>{const u=(now-w.t0)/w.d;
 function tick(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;
   if(mode==='walk'&&who==='papangue'){fx=Math.max(24,Math.min(1176,fx+kx*190*dt));const g=geo(),top=-(g.oy/g.sy)+14;fy=Math.max(top,Math.min(232,fy+ky*130*dt));placePap(t);
     const lgo=document.querySelector('.topbrand .lgo');if(lgo){const lr=lgo.getBoundingClientRect(),hr=hero.getBoundingClientRect(),cx=lr.left-hr.left+lr.width/2,cy=lr.top-hr.top+lr.height*.32;if(Math.hypot(g.ox+fx*g.sx-cx,g.oy+fy*g.sy-cy)<Math.max(26,lr.height*.38))intoLogo(lgo,cx,cy)}else if(Math.hypot(fx-398,(fy-40)*1.4)<30)startLegend()}
-  else if(mode==='walk'&&v){if(who==='dodo'){x=Math.max(10,Math.min(1190,x+v*dt));place();if(!DONE.erupt&&x>=880&&x<=990)startJump();else if(!DONE.sun&&x<=12)startSun()}
+  else if(mode==='walk'&&v){if(who==='dodo'){x=Math.max(10,Math.min(1190,x+v*dt));place();if(!DONE.sun&&x>=388&&x<=420)startSun();else if(DONE.sun&&!DONE.erupt&&x>=880&&x<=990)startJump()}
     else{x=Math.max(16,x+v*dt);mailD+=Math.abs(v*dt);if(mailD>55+Math.random()*40){mailD=0;throwMail()}if(x>1204){postmanLeaves();}else{place();villages();if(LAVX.some(l=>Math.abs(x-l)<7))toPapangue()}}}
   const busy=jump||star||sun||flight||mails.length||parts.length||mets.length||whales.length||t-boomT<1500;if(busy||mode==='jump'||mode==='boom')frame(dt,t);else cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
   raf=(v||busy||mode==='jump'||mode==='boom'||(who==='papangue'&&mode==='walk'))?requestAnimationFrame(tick):0;if(!raf)last=0}
