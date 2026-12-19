@@ -2620,6 +2620,21 @@ function snowfall(){const sn=document.getElementById('pdnSnow'),rr=document.getE
   sk.forEach((el,i)=>setTimeout(()=>el.classList.add('on'),1800+(i/sk.length)*4200+Math.random()*900));
   setTimeout(()=>sn.classList.add('on'),4200);
   const st=t=>{const k=Math.min(1,(t-t0)/D),e=k<.55?0:(k-.55)/.45;rr.setAttribute('height',(e*e*(3-2*e))*140);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+/* sous le Piton des Neiges : le dodo gravit la montagne du fond en lacets, en rapetissant avec la distance */
+let climb=null;
+const backY=xx=>{for(let i=1;i<BACK.length;i++)if(xx<=BACK[i][0]){const a=BACK[i-1],b=BACK[i];return a[1]+(b[1]-a[1])*(xx-a[0])/(b[0]-a[0])}return BACK[BACK.length-1][1]};
+const faceX=(yy,side)=>{let best=398;for(let xx=398;xx>=0&&xx<=1200;xx+=side){if(backY(xx)>yy){best=xx-side;break}best=xx}return best};
+function startClimb(){mode='climb';v=0;const pts=[[x,yAt(x)]],lv=[148,128,110,94,80,68,58,50],m=[.42,.4,.38,.36,.33,.3,.26,.2];
+  lv.forEach((yy,i)=>{const L=faceX(yy,-1),R=faceX(yy,1),w=R-L,side=i%2?1:-1;pts.push([398+side*w*m[i]*.5*(i===0?.6:1),yy])});pts.push([398,45]);
+  let tot=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*2.2);seg.push(l);tot+=l}
+  climb={t0:performance.now(),d:RM.matches?1500:Math.min(9000,tot*16),pts,seg,tot};actor.classList.add('walk');if(!raf)raf=requestAnimationFrame(tick)}
+function stepClimb(now){const c=climb,u=Math.min(1,(now-c.t0)/c.d),g=geo();let dd=u*c.tot,i=0;while(i<c.seg.length-1&&dd>c.seg[i]){dd-=c.seg[i];i++}
+  const a=c.pts[i],b=c.pts[i+1],k=Math.min(1,dd/c.seg[i]),qx=a[0]+(b[0]-a[0])*k,qy=a[1]+(b[1]-a[1])*k;
+  const h=Math.max(0,Math.min(1,(c.pts[0][1]-qy)/(c.pts[0][1]-45))),depth=Math.min(1,h*1.6),sc=1-.42*depth-.2*h;
+  const dx=(b[0]-a[0])*g.sx,dy=(b[1]-a[1])*g.sy,rot=Math.max(-.45,Math.min(.45,Math.atan2(dy,Math.abs(dx)||1)*(dx<0?-1:1)*.6));
+  actor.classList.toggle('flip',dx<0);const px=g.ox+qx*g.sx,py=g.oy+qy*g.sy;actor.style.transformOrigin='50% 100%';
+  actor.style.transform=`translate(${px-AW/2}px,${py-AH}px) rotate(${rot}rad) scale(${sc.toFixed(3)})`;actor.style.filter=`saturate(${(1-.35*depth).toFixed(2)}) brightness(${(1-.12*depth).toFixed(2)})`;
+  if(u>=1){climb=null;actor.classList.remove('walk');actor.classList.remove('flip');setTimeout(()=>{startSun();setTimeout(()=>{actor.style.filter='';actor.style.transformOrigin=''},900)},600)}}
 function startSun(){mode='sun';v=0;bird.style.transition='opacity .8s';bird.style.opacity=0;sun={t0:performance.now(),d:6500,rays:false};if(!raf)raf=requestAnimationFrame(tick)}
 function drawSun(ctx,now){if(!sun)return;const k=(now-sun.t0)/sun.d;if(k>=1){sun=null;bird.style.transition='';document.getElementById('pdnRays').classList.add('on');DONE.sun=true;snowfall();setTimeout(nextScene,7800);return}
   const g=geo(),P=([a,b])=>[g.ox+a*g.sx,g.oy+b*g.sy],[sx,sy]=P([398,44]),W=cv.clientWidth,fade=(k<.8?1:(1-k)/.2)*Math.min(1,k/.12);
@@ -3169,11 +3184,12 @@ function drawWhales(ctx,dt,now){whales=whales.filter(w=>{const u=(now-w.t0)/w.d;
   ctx.save();ctx.beginPath();ctx.rect(0,0,cv.clientWidth,w.y+2);ctx.clip();ctx.translate(px,py);ctx.rotate(Math.atan2(vy,vx)+(w.dir>0?0:Math.PI));
   ctx.scale(w.dir>0?w.s*.8:-w.s*.8,w.s*.8);ctx.rotate(w.dir>0?u*0.35:-u*0.35);whaleShape(ctx,(.45*Math.sin(u*Math.PI*1.6-.6)+.15*Math.sin(now/90))*(w.dir>0?1:1),-.5+.55*Math.sin(u*Math.PI*2.2));ctx.restore();return true})}
 function tick(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  if(climb)stepClimb(t);
   if(mode==='walk'&&who==='papangue'){fx=Math.max(24,Math.min(1176,fx+kx*190*dt));const g=geo(),top=-(g.oy/g.sy)+14;fy=Math.max(top,Math.min(232,fy+ky*130*dt));placePap(t);
     const lgo=document.querySelector('.topbrand .lgo');if(lgo){const lr=lgo.getBoundingClientRect(),hr=hero.getBoundingClientRect(),cx=lr.left-hr.left+lr.width/2,cy=lr.top-hr.top+lr.height*.32;if(Math.hypot(g.ox+fx*g.sx-cx,g.oy+fy*g.sy-cy)<Math.max(26,lr.height*.38))intoLogo(lgo,cx,cy)}else if(Math.hypot(fx-398,(fy-40)*1.4)<30)startLegend()}
-  else if(mode==='walk'&&v){if(who==='dodo'){x=Math.max(10,Math.min(1190,x+v*dt));place();if(!DONE.sun&&x>=388&&x<=420)startSun();else if(DONE.sun&&!DONE.erupt&&x>=880&&x<=990)startJump()}
+  else if(mode==='walk'&&v){if(who==='dodo'){x=Math.max(10,Math.min(1190,x+v*dt));place();if(!DONE.sun&&x>=388&&x<=420)startClimb();else if(DONE.sun&&!DONE.erupt&&x>=880&&x<=990)startJump()}
     else{x=Math.max(16,x+v*dt);mailD+=Math.abs(v*dt);if(mailD>55+Math.random()*40){mailD=0;throwMail()}if(x>1204){postmanLeaves();}else{place();villages();if(LAVX.some(l=>Math.abs(x-l)<7))toPapangue()}}}
-  const busy=jump||star||sun||flight||mails.length||parts.length||mets.length||whales.length||t-boomT<1500;if(busy||mode==='jump'||mode==='boom')frame(dt,t);else cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+  const busy=climb||jump||star||sun||flight||mails.length||parts.length||mets.length||whales.length||t-boomT<1500;if(busy||mode==='jump'||mode==='boom')frame(dt,t);else cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
   raf=(v||busy||mode==='jump'||mode==='boom'||(who==='papangue'&&mode==='walk'))?requestAnimationFrame(tick):0;if(!raf)last=0}
 const hint={isConnected:false,remove(){}};
 const go=d=>{if(hint.isConnected)hint.remove();if(mode!=='walk')return;v=d*(who==='dodo'?230:150);if(d)dir=d;place();if(!raf)raf=requestAnimationFrame(tick)};
