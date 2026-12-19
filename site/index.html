@@ -49,7 +49,9 @@ a{color:var(--lagoon)}
 .imap .ic{margin-left:auto;font-weight:500;font-size:13px;opacity:.65}
 .imap svg{display:block;width:100%;aspect-ratio:1.12;background:#a8dce5;color-scheme:light}.imap .ilbl{pointer-events:none}
 .imap .imh{margin:0;padding:8px 18px 12px;font-size:13px;opacity:.7}
-.ip{cursor:pointer}.ip circle{fill:#e9504a;stroke:#fff;stroke-width:2;transition:r .15s}.ip.r circle{fill:#3b7dd8}.ip:hover circle,.ip:focus circle{r:10}.ip.sel circle{stroke:#1a1a1a;stroke-width:3;r:10}.ip:focus{outline:none}
+.ip{cursor:pointer}.ip circle{fill:#e9504a;stroke:#fff;stroke-width:calc(2px/var(--z,1));r:calc(6px/var(--z,1));transition:r .15s}.ip.r circle{fill:#3b7dd8}.ip:hover circle,.ip:focus circle{r:calc(10px/var(--z,1))}.ip.sel circle{stroke:#1a1a1a;stroke-width:calc(3px/var(--z,1));r:calc(10px/var(--z,1))}
+.imz{position:relative}.imap svg#imap{touch-action:pan-y;user-select:none;-webkit-user-select:none}.imap svg#imap.zd{touch-action:none;cursor:grab}.imap svg#imap.drag{cursor:grabbing}
+.izb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.izb button{width:36px;height:36px;border-radius:10px;border:1px solid rgba(0,0,0,.15);background:#fffdf7;color:#1a1a1a;font:700 20px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}.izb button:hover{background:#fff3d6}.izb button[data-iz="0"]{font-size:17px}.ip:focus{outline:none}
 .fcat{grid-column:1/-1}.fcat .fl small{font-size:11.5px;opacity:.6;margin-left:10px}
 .cks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ck{display:inline-flex;align-items:center;cursor:pointer}.ck input{position:absolute;opacity:0;width:1px;height:1px}
 .ck span{padding:5px 11px;border-radius:999px;border:1px solid var(--rule);font-size:13px;font-weight:600;background:#fff;transition:.15s}.ck.route span{color:#3b7dd8}.ck.trail span{color:#c0392b}
@@ -1369,7 +1371,7 @@ addEventListener("resize",al);addEventListener("load",al);if(document.fonts)docu
     <div class="lcol" id="lcol">
       <div class="list" id="rows"></div>
     </div>
-    <aside class="side" id="side"><details class="imap" id="imapw"><summary>Carte de La Réunion<span class="ic">courses affichées</span></summary><svg id="imap" viewBox="0 0 640 572" role="img" aria-label="Carte de La Réunion avec les courses affichées"></svg><p class="imh">Cliquez sur un point pour ouvrir la fiche de la course.</p></details>
+    <aside class="side" id="side"><details class="imap" id="imapw"><summary>Carte de La Réunion<span class="ic">courses affichées</span></summary><div class="imz"><svg id="imap" viewBox="0 0 640 572" role="img" aria-label="Carte de La Réunion avec les courses affichées"></svg><div class="izb" role="group" aria-label="Zoom de la carte"><button type="button" data-iz="1" aria-label="Zoomer">+</button><button type="button" data-iz="-1" aria-label="Dézoomer">−</button><button type="button" data-iz="0" aria-label="Vue entière" title="Vue entière">⤢</button></div></div><p class="imh">Zoomez avec les boutons, la molette (Ctrl) ou deux doigts, puis faites glisser la carte. Cliquez sur un point pour ouvrir la fiche de la course.</p></details>
       <div class="fig"><svg id="map" role="img" aria-label="Carte de La Réunion avec le tracé de la course choisie"></svg></div>
       <div class="bib" id="det"></div>
     </aside>
@@ -2120,7 +2122,7 @@ function draw(V,withRoute,preview){
   const tb=zoom&&sel.gps&&TOPOR[sel.gps[0].id],tA=tb&&pt([tb[1],tb[2]]),tB=tb&&pt([tb[3],tb[4]]);
   const rel=zoom?'':REL.map(c=>`<path d="${c.rings.map(r=>'M'+r.map(q=>pt(q).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z').join('')}" fill="${c.v>=1900?'var(--relh)':'var(--relf)'}" fill-opacity=".11" fill-rule="evenodd" stroke="${c.v>=1900?'var(--relh)':'var(--relf)'}" stroke-opacity=".38" stroke-width=".7" vector-effect="non-scaling-stroke"/>`).join('');
   const tri=(p,n)=>{const[x,y]=pt(p);return `<path d="M${x-7} ${y+5}L${x} ${y-7}L${x+7} ${y+5}Z" fill="var(--ink)" opacity=".75"/>${big?`<text x="${x}" y="${y+19}" text-anchor="middle" fill="var(--ink)" style="font-size:12px">${n}</text>`:''}`};
-  const names=zoom||!big?'':lab([55.445,-20.875],'Saint-Denis',-6,'var(--ink)')+lab([55.475,-21.345],'Saint-Pierre',18,'var(--ink)')+`<text x="${X([55.27,-21.01])-10}" y="${Y([55.27,-21.01])}" text-anchor="end" fill="var(--ink)" style="font-size:12px">Saint-Paul</text><text x="${X([55.71,-21.03])+10}" y="${Y([55.71,-21.03])}" fill="var(--ink)" style="font-size:12px">Saint-Benoît</text>`+lab([55.425,-21.05],'Mafate',4)+lab([55.525,-21.04],'Salazie',4)+lab([55.445,-21.155],'Cilaos',4);
+  const names=zoom||!big?'':lab([55.445,-20.875],'Saint-Denis',-6,'var(--ink)')+lab([55.475,-21.345],'Saint-Pierre',18,'var(--ink)')+`<text x="${X([55.27,-21.01])-10}" y="${Y([55.27,-21.01])}" text-anchor="end" fill="var(--ink)" style="font-size:calc(12px/var(--z,1))">Saint-Paul</text><text x="${X([55.71,-21.03])+10}" y="${Y([55.71,-21.03])}" fill="var(--ink)" style="font-size:calc(12px/var(--z,1))">Saint-Benoît</text>`+lab([55.425,-21.05],'Mafate',4)+lab([55.525,-21.04],'Salazie',4)+lab([55.445,-21.155],'Cilaos',4);
   /* tracé */
   const km=Math.max(5,...sel.f.map(f=>f[1]));
   const loopPath=(p,rr)=>{const[x,y]=pt(p),a=rr*s;return `M${x} ${y} C${x+a*1.2} ${y-a*.2} ${x+a*.9} ${y-a*1.5} ${x} ${y-a*1.25} C${x-a*.9} ${y-a*1.5} ${x-a*1.2} ${y-a*.2} ${x} ${y}`};
@@ -2204,17 +2206,40 @@ const ro=new ResizeObserver(()=>show(false));ro.observe(svg);
 function drawIMap(){const w=document.getElementById('imapw');if(!w||!w.open)return;const sv=document.getElementById('imap');
   const W=640,H=572,{s,X,Y,pt}=proj(ISL,W,H),d='M'+COAST.map(q=>pt(q).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';
   const rel=REL.map(c=>`<path d="${c.rings.map(r=>'M'+r.map(q=>pt(q).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z').join('')}" fill="${c.v>=1900?'var(--relh)':'var(--relf)'}" fill-opacity=".11" fill-rule="evenodd" stroke="${c.v>=1900?'var(--relh)':'var(--relf)'}" stroke-opacity=".38" stroke-width=".7"/>`).join('');
-  const lab=(p,t,dy,c)=>`<text x="${X(p)}" y="${Y(p)+(dy||0)}" text-anchor="middle" fill="${c||'var(--mute)'}" style="font-size:12px;font-weight:500">${t}</text>`;
+  const lab=(p,t,dy,c)=>`<text x="${X(p)}" y="${Y(p)+(dy||0)}" text-anchor="middle" fill="${c||'var(--mute)'}" style="font-size:calc(12px/var(--z,1));font-weight:500">${t}</text>`;
   const names=lab([55.445,-20.875],'Saint-Denis',-6,'var(--ink)')+lab([55.475,-21.345],'Saint-Pierre',18,'var(--ink)')+`<text x="${X([55.27,-21.01])-10}" y="${Y([55.27,-21.01])}" text-anchor="end" fill="var(--ink)" style="font-size:12px">Saint-Paul</text><text x="${X([55.71,-21.03])+10}" y="${Y([55.71,-21.03])}" fill="var(--ink)" style="font-size:12px">Saint-Benoît</text>`+lab([55.425,-21.05],'Mafate',4)+lab([55.525,-21.04],'Salazie',4)+lab([55.445,-21.155],'Cilaos',4);
   let out=`<defs><radialGradient id="irg" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="var(--land2)"/><stop offset="1" stop-color="var(--land)"/></radialGradient><clipPath id="iisl"><path d="${d}"/></clipPath></defs>
    <path d="${d}" fill="none" stroke="var(--sea2)" stroke-width="${s*.05}" stroke-linejoin="round" opacity=".6"/><path d="${d}" fill="none" stroke="var(--sea2)" stroke-width="${s*.022}" stroke-linejoin="round"/>
    <path d="${d}" fill="url(#irg)"/><g clip-path="url(#iisl)">${rel}</g><path d="${d}" fill="none" stroke="var(--lagoon)" stroke-opacity=".5" stroke-width="1.5"/><g class="ilbl">${names}</g>`;
-  const seen={},rs=vis().filter(r=>r.s);rs.forEach(r=>{const k=r.s[0].toFixed(3)+','+r.s[1].toFixed(3),n=seen[k]=(seen[k]||0)+1,a=n*2.4,rr=n>1?4+n*1.4:0,[x0,y0]=pt(r.s),x=x0+Math.cos(a)*rr,y=y0+Math.sin(a)*rr;
+  const seen={},rs=vis().filter(r=>r.s);rs.forEach(r=>{const k=r.s[0].toFixed(3)+','+r.s[1].toFixed(3),n=seen[k]=(seen[k]||0)+1,a=n*2.4,rr=n>1?(4+n*1.4)/IZ.z:0,[x0,y0]=pt(r.s),x=x0+Math.cos(a)*rr,y=y0+Math.sin(a)*rr;
     out+=`<g class="ip${r.t==='route'?' r':''}${r.id===st.sel?' sel':''}" data-id="${r.id}" tabindex="0"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/><title>${esc(r.n)} · ${esc(dateTxt(r))} · ${esc(r.l)}</title></g>`});
   sv.innerHTML=out;w.querySelector('.ic').textContent=rs.length+' course'+(rs.length>1?'s':'')}
 document.getElementById('imap').addEventListener('click',e=>{const g=e.target.closest('.ip');if(g){select(+g.dataset.id,true);drawIMap();const dt=document.getElementById('det');if(dt)dt.scrollIntoView({behavior:'smooth',block:'start'})}});
 document.getElementById('imap').addEventListener('keydown',e=>{const g=e.target.closest('.ip');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.getElementById('imapw').addEventListener('toggle',drawIMap);
+/* zoom et déplacement de la petite carte */
+const IZ={z:1,cx:320,cy:286};let izT=0;
+function izApply(redraw){const sv=document.getElementById('imap'),W=640,H=572;IZ.z=Math.min(12,Math.max(1,IZ.z));const w=W/IZ.z,h=H/IZ.z;
+  IZ.cx=Math.min(W-w/2,Math.max(w/2,IZ.cx));IZ.cy=Math.min(H-h/2,Math.max(h/2,IZ.cy));
+  sv.setAttribute('viewBox',`${(IZ.cx-w/2).toFixed(2)} ${(IZ.cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);sv.style.setProperty('--z',IZ.z);sv.classList.toggle('zd',IZ.z>1.01);
+  if(redraw){clearTimeout(izT);izT=setTimeout(drawIMap,160)}}
+function izPt(e){const sv=document.getElementById('imap'),r=sv.getBoundingClientRect(),w=640/IZ.z,h=572/IZ.z;return [IZ.cx-w/2+(e.clientX-r.left)/r.width*w,IZ.cy-h/2+(e.clientY-r.top)/r.height*h]}
+function izZoom(f,at){const z0=IZ.z,z1=Math.min(12,Math.max(1,z0*f));if(z1===z0)return;if(at){IZ.cx=at[0]+(IZ.cx-at[0])*z0/z1;IZ.cy=at[1]+(IZ.cy-at[1])*z0/z1}IZ.z=z1;izApply(true)}
+document.querySelector('.izb').addEventListener('click',e=>{const b=e.target.closest('[data-iz]');if(!b)return;const k=+b.dataset.iz;if(k===0){IZ.z=1;IZ.cx=320;IZ.cy=286;izApply(true)}else izZoom(k>0?1.6:1/1.6)});
+(()=>{const sv=document.getElementById('imap'),P=new Map();let mv=0,last=null,pd0=0,z0=1,mid=null,noClick=false;
+  sv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||IZ.z>1.01))return;e.preventDefault();izZoom(Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0025)),izPt(e))},{passive:false});
+  sv.addEventListener('dblclick',e=>{if(e.target.closest('.ip'))return;e.preventDefault();izZoom(2,izPt(e))});
+  sv.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=0;noClick=false;last={x:e.clientX,y:e.clientY};
+    if(P.size===2){const [a,b]=[...P.values()];pd0=Math.hypot(a.x-b.x,a.y-b.y);z0=IZ.z;mid=izPt({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2})}});
+  sv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd0>0){const f=z0*d/pd0/IZ.z;izZoom(f,mid)}noClick=true;return}
+    if(IZ.z<=1.01||!last)return;const dx=e.clientX-last.x,dy=e.clientY-last.y;mv+=Math.abs(dx)+Math.abs(dy);
+    if(mv>4){if(!sv.hasPointerCapture(e.pointerId))try{sv.setPointerCapture(e.pointerId)}catch(_){}sv.classList.add('drag');noClick=true;const r=sv.getBoundingClientRect();IZ.cx-=dx/r.width*640/IZ.z;IZ.cy-=dy/r.height*572/IZ.z;izApply(false)}
+    last={x:e.clientX,y:e.clientY}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pd0=0;if(!P.size){sv.classList.remove('drag');last=null}};
+  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+  sv.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault();noClick=false}},true);
+})();
 /* ---------- espace coureur : tout reste dans le navigateur du coureur (aucun compte, aucun serveur) ---------- */
 const MK='run974.espace';
 const ME=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(MK)||'null')}catch(e){}
