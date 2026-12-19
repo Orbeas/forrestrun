@@ -37,7 +37,7 @@ Ensuite, tout est automatique : chaque nuit à 6 h 17 (heure de La Réunion), le
 
 1. **Acheter le domaine** `forrestrun.re` chez un bureau d'enregistrement (OVHcloud, Gandi…). Le .re est ouvert aux particuliers résidant dans l'Union européenne.
 2. **Dans GitHub d'abord** : « Settings » → « Pages » → « Custom domain », saisir `forrestrun.re`, puis « Save ».
-   Le fichier `site/CNAME` (déjà fourni) contient ce nom : il est nécessaire avec la publication par GitHub Actions.
+   Puis créer dans le dépôt le fichier `site/CNAME` contenant seulement `forrestrun.re` (« Add file » → « Create new file ») : il est nécessaire avec la publication par GitHub Actions. Ne pas le créer avant d'avoir acheté le domaine.
 3. **Chez le bureau d'enregistrement**, zone DNS du domaine :
    - 4 enregistrements **A** pour `forrestrun.re` (champ vide ou `@`) : `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - (facultatif) 4 enregistrements **AAAA** : `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
