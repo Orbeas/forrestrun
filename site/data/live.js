@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T11:39:04.904Z",
+ "updated": "2026-12-19T11:43:11.203Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
