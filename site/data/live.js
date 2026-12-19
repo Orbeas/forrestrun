@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T08:52:39.272Z",
+ "updated": "2026-12-19T10:31:20.310Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -13,7 +13,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "62 places sur 300"
+     "61 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -32,7 +32,7 @@ window.LIVE={
     [
      "Relais du volcan · 2,5 km",
      "—",
-     "420 places sur 490"
+     "419 places sur 490"
     ]
    ]
   },
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "257 places sur 800"
+     "255 places sur 800"
     ]
    ]
   },
@@ -82,7 +82,7 @@ window.LIVE={
     [
      "Les Foulées des Berges de la Rivière du Mât Les Bas · 10 km",
      "19 € (ou 17 €)",
-     "389 places sur 500"
+     "387 places sur 500"
     ]
    ]
   },
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "282 places sur 300"
+     "281 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "332 places sur 400"
+     "330 places sur 400"
     ]
    ]
   },
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "1 039 places sur 1 500"
+     "1 038 places sur 1 500"
     ]
    ]
   },
@@ -307,12 +307,12 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "521 places sur 650"
+     "516 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "676 places sur 700"
+     "675 places sur 700"
     ]
    ]
   },
@@ -333,7 +333,7 @@ window.LIVE={
     [
      "10km de Saint-André · 10 km",
      "18 € (ou 16 €)",
-     "181 places sur 200"
+     "180 places sur 200"
     ]
    ]
   },
@@ -424,7 +424,7 @@ window.LIVE={
     [
      "Le Grand D'Tour - 70km · 70 km",
      "75 € (ou 73 €)",
-     "298 places sur 300"
+     "297 places sur 300"
     ]
    ]
   },
@@ -450,7 +450,7 @@ window.LIVE={
     [
      "La Mini-salazienne 20km · 20 km",
      "40 € (ou 38 €)",
-     "300 places sur 300"
+     "299 places sur 300"
     ]
    ]
   },
@@ -745,7 +745,7 @@ window.LIVE={
     [
      "Mega Trail de l'Ouest 2027 · 86 km",
      "115 €",
-     "1 542 places sur 2 000"
+     "1 541 places sur 2 000"
     ],
     [
      "Trail des Petrels 2027 · 52 km",
@@ -755,7 +755,7 @@ window.LIVE={
     [
      "Trail du Colorado 2027 · 26 km",
      "40 €",
-     "1 605 places sur 2 000"
+     "1 603 places sur 2 000"
     ]
    ],
    "p": "dès 40 €",
