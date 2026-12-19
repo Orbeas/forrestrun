@@ -1380,12 +1380,12 @@ addEventListener("resize",al);addEventListener("load",al);if(document.fonts)docu
 <footer class="foot"><div class="wrap">
   <p><b>Sources et données.</b> Calendrier établi à partir des informations publiques des organisateurs et des plateformes d'inscription et de chronométrage de La Réunion (SportPro, Chronométrage.com, Chrono Run 974, Top Chrono, UTOI, Grand Raid…), de la FFA et de sites spécialisés. Tracés GPS : traces publiques (Trace de Trail, OpenRunner, WeRun) ou tracés approximatifs. Fonds de carte © contributeurs OpenStreetMap.</p>
   <p>Les dates, tarifs, distances et ouvertures d'inscription peuvent changer : vérifiez toujours auprès de l'organisateur avant de vous inscrire. Inscriptions, tarifs et places sont relevés automatiquement chaque nuit.</p>
-  <p class="fb">Une erreur, une course manquante, une idée ? <a href="https://tally.so/r/EqP9dr" target="_blank" rel="noopener">Signaler une erreur ou proposer une course</a></p>
+  <p class="fb">Une erreur, une course manquante, une idée ? <a href="https://tally.so/r/EqP9dr?source=pied-de-page" target="_blank" rel="noopener">Signaler une erreur ou proposer une course</a></p>
   <p class="lg"><button type="button" id="mlbtn">Mentions légales et confidentialité</button> · © 2026 ForrestRun.re</p>
 </div></footer>
 <dialog id="mldlg" class="mldlg" aria-labelledby="mlt"><form method="dialog"><button class="mlx" aria-label="Fermer">×</button></form>
 <h2 id="mlt">Mentions légales et confidentialité</h2>
-<h3>Éditeur</h3><p>ForrestRun.re est un site personnel et non commercial, édité par un particulier. Conformément à l'article 6-III-2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a choisi de rester anonyme ; son identité a été communiquée à l'hébergeur. Contact : <a href="https://tally.so/r/EqP9dr" target="_blank" rel="noopener">formulaire de contact</a>.</p>
+<h3>Éditeur</h3><p>ForrestRun.re est un site personnel et non commercial, édité par un particulier. Conformément à l'article 6-III-2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a choisi de rester anonyme ; son identité a été communiquée à l'hébergeur. Contact : <a href="https://tally.so/r/EqP9dr?source=mentions-legales" target="_blank" rel="noopener">formulaire de contact</a>.</p>
 <h3>Hébergement</h3><p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (github.com). Nom de domaine enregistré auprès d'OVHcloud, 2 rue Kellermann, 59100 Roubaix, France.</p>
 <h3>Contenu</h3><p>Le calendrier est établi à partir d'informations publiques (organisateurs, plateformes d'inscription et de chronométrage, FFA). Il est fourni à titre indicatif : vérifiez toujours auprès de l'organisateur. Les noms et marques des courses appartiennent à leurs organisateurs. Fonds de carte © contributeurs OpenStreetMap (ODbL).</p>
 <h3>Vos données</h3><p>Le site ne demande aucun compte et ne dépose aucun cookie publicitaire. L'espace coureur (courses suivies, résultats, profil, amis) est enregistré uniquement dans votre navigateur, sur votre appareil ; vous pouvez l'exporter ou l'effacer à tout moment depuis « Mon profil ».</p>
@@ -2084,7 +2084,7 @@ function drawDet(){
   <div class="ins"><b>Inscriptions :</b> ${esc(r.sl&&r.st?stTxt(r)+', '+r.sl:r.i)}
   ${r.note?`<br><span class="note">${esc(r.note)}</span>`:''}
   <br><span class="note">Date : ${esc(r.src||(r.nf?'calendrier FFA (athle.fr), absente du calendrier CAPC':r.hc?'calendriers en ligne (absente des calendriers FFA et CAPC)':r.nx?'calendrier CAPC 2027 (absente du calendrier FFA)':'calendriers FFA (athle.fr) et CAPC'))}${r.u?` · <a href="${esc(r.u)}" target="_blank" rel="noopener">source</a>`:''}${(r.tr||[]).length?' · '+[...new Set(r.tr.map(t=>t[0].replace(/ : .*/,'')))].map(esc).join(', '):''}</span>
-  <br><a class="rep" href="https://tally.so/r/EqP9dr" target="_blank" rel="noopener">⚑ Signaler une erreur sur cette course</a></div>`;
+  <br><a class="rep" href="https://tally.so/r/EqP9dr?source=fiche&amp;course=${encodeURIComponent(r.n+' · '+dateTxt(r))}" target="_blank" rel="noopener">⚑ Signaler une erreur sur cette course</a></div>`;
   document.getElementById('mapslot').appendChild(FIG);
 }
 
