@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T11:43:11.203Z",
+ "updated": "2026-12-19T11:55:22.251Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "254 places sur 800"
+     "252 places sur 800"
     ]
    ]
   },
@@ -143,7 +143,7 @@ window.LIVE={
     [
      "Course des amoureux · 9 km",
      "17 €",
-     "204 places sur 400"
+     "200 places sur 400"
     ]
    ]
   },
@@ -635,7 +635,7 @@ window.LIVE={
     [
      "SEMI-RAID 974 EN SOLO",
      "65 €, jusqu'au 21 mars",
-     "544 places sur 600"
+     "543 places sur 600"
     ]
    ],
    "st": "open",
