@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T11:55:22.251Z",
+ "updated": "2026-12-19T12:02:27.477Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -788,6 +788,7 @@ window.LIVE={
   "chrono : ok",
   "alekour : ok",
   "utoi : ok",
+  "échec https://www.topchrono.run/evenements/la-boucle-infernale-2027/ : HTTP 403",
   "topchrono : ok",
   "complets : ok",
   "chronorun : ok"
