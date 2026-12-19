@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T10:55:18.754Z",
+ "updated": "2026-12-19T11:39:04.904Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "255 places sur 800"
+     "254 places sur 800"
     ]
    ]
   },
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "279 places sur 300"
+     "278 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "330 places sur 400"
+     "329 places sur 400"
     ]
    ]
   },
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "1 038 places sur 1 500"
+     "1 036 places sur 1 500"
     ]
    ]
   },
@@ -312,7 +312,7 @@ window.LIVE={
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "675 places sur 700"
+     "674 places sur 700"
     ]
    ]
   },
@@ -349,7 +349,7 @@ window.LIVE={
     [
      "Trail XS des Agriculteurs · 24 km",
      "38 €",
-     "605 places sur 800"
+     "604 places sur 800"
     ],
     [
      "Trail découverte des Agriculteurs · 14 km",
@@ -526,7 +526,7 @@ window.LIVE={
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "173 places sur 500"
+     "172 places sur 500"
     ]
    ],
    "st": "open",
@@ -745,17 +745,17 @@ window.LIVE={
     [
      "Mega Trail de l'Ouest 2027 · 86 km",
      "115 €",
-     "1 541 places sur 2 000"
+     "1 542 places sur 2 000"
     ],
     [
      "Trail des Petrels 2027 · 52 km",
      "70 €",
-     "1 135 places sur 2 000"
+     "1 134 places sur 2 000"
     ],
     [
      "Trail du Colorado 2027 · 26 km",
      "40 €",
-     "1 603 places sur 2 000"
+     "1 601 places sur 2 000"
     ]
    ],
    "p": "dès 40 €",
