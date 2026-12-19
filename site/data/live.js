@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T12:59:52.951Z",
+ "updated": "2026-12-19T16:54:38.687Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "251 places sur 800"
+     "249 places sur 800"
     ]
    ]
   },
@@ -82,7 +82,7 @@ window.LIVE={
     [
      "Les Foulées des Berges de la Rivière du Mât Les Bas · 10 km",
      "19 € (ou 17 €)",
-     "387 places sur 500"
+     "386 places sur 500"
     ]
    ]
   },
@@ -98,7 +98,7 @@ window.LIVE={
     [
      "2018-2020 - 1km - La Foulée Nocturne de l’Entre-Deux · 1 km",
      "6 € (ou 4 €)",
-     "59 places sur 60"
+     "58 places sur 60"
     ],
     [
      "2014-2017 - 2km - La Foulée Nocturne de l’Entre-Deux · 2 km",
@@ -113,7 +113,7 @@ window.LIVE={
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "327 places sur 400"
+     "323 places sur 400"
     ]
    ]
   },
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "1 036 places sur 1 500"
+     "1 028 places sur 1 500"
     ]
    ]
   },
@@ -256,7 +256,7 @@ window.LIVE={
     [
      "16km - Foulées de la pointe · 16 km",
      "25 € (ou 23 €)",
-     "338 places sur 400"
+     "337 places sur 400"
     ]
    ]
   },
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "512 places sur 650"
+     "508 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -349,7 +349,7 @@ window.LIVE={
     [
      "Trail XS des Agriculteurs · 24 km",
      "38 €",
-     "604 places sur 800"
+     "600 places sur 800"
     ],
     [
      "Trail découverte des Agriculteurs · 14 km",
@@ -419,7 +419,7 @@ window.LIVE={
     [
      "Camelia Raid · 25 km",
      "30 € (ou 28 €)",
-     "297 places sur 300"
+     "296 places sur 300"
     ],
     [
      "Le Grand D'Tour - 70km · 70 km",
@@ -521,12 +521,12 @@ window.LIVE={
     [
      "Trail de la Crête - Championnat de Trail court 2027",
      "28 €, jusqu'au 1er févr.",
-     "162 places sur 200"
+     "160 places sur 200"
     ],
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "170 places sur 500"
+     "168 places sur 500"
     ]
    ],
    "st": "open",
@@ -625,7 +625,7 @@ window.LIVE={
     [
      "RAID 974 EN SOLO",
      "130 €, jusqu'au 21 mars",
-     "297 places sur 350"
+     "298 places sur 350"
     ],
     [
      "RAID 974 EN RELAIS DE 2",
@@ -635,7 +635,7 @@ window.LIVE={
     [
      "SEMI-RAID 974 EN SOLO",
      "65 €, jusqu'au 21 mars",
-     "543 places sur 600"
+     "541 places sur 600"
     ]
    ],
    "st": "open",
@@ -688,6 +688,11 @@ window.LIVE={
    "st": "open",
    "tx": [
     [
+     "05 km- Plaine des Palmistes 2027 · 5 km",
+     "15 €",
+     "479 places sur 500"
+    ],
+    [
      "15 KM - Plaine des Palmistes 2027 · 15 km",
      "40 €",
      "491 places sur 500"
@@ -696,11 +701,6 @@ window.LIVE={
      "10 KM- Plaine des Palmistes 2027 · 10 km",
      "30 €",
      "491 places sur 500"
-    ],
-    [
-     "05 km- Plaine des Palmistes 2027 · 5 km",
-     "15 €",
-     "481 places sur 500"
     ]
    ],
    "p": "dès 15 €",
@@ -755,7 +755,7 @@ window.LIVE={
     [
      "Trail du Colorado 2027 · 26 km",
      "40 €",
-     "1 602 places sur 2 000"
+     "1 601 places sur 2 000"
     ]
    ],
    "p": "dès 40 €",
