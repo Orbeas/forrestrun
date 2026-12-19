@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T12:42:09.329Z",
+ "updated": "2026-12-19T12:48:31.310Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -526,7 +526,7 @@ window.LIVE={
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "172 places sur 500"
+     "171 places sur 500"
     ]
    ],
    "st": "open",
@@ -542,7 +542,7 @@ window.LIVE={
     [
      "Rando 8km",
      "15 €, jusqu'au 6 févr.",
-     "164 places sur 200"
+     "163 places sur 200"
     ],
     [
      "Trail 23 km",
@@ -625,7 +625,7 @@ window.LIVE={
     [
      "RAID 974 EN SOLO",
      "130 €, jusqu'au 21 mars",
-     "298 places sur 350"
+     "297 places sur 350"
     ],
     [
      "RAID 974 EN RELAIS DE 2",
