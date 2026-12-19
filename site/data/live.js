@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T08:48:40.291Z",
+ "updated": "2026-12-19T08:52:39.272Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "1 038 places sur 1 500"
+     "1 039 places sur 1 500"
     ]
    ]
   },
@@ -354,7 +354,7 @@ window.LIVE={
     [
      "Trail découverte des Agriculteurs · 14 km",
      "25 €",
-     "281 places sur 400"
+     "280 places sur 400"
     ],
     [
      "Rando des Agriculteurs · 10 km",
