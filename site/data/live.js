@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T10:31:20.310Z",
+ "updated": "2026-12-19T10:55:18.754Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -108,7 +108,7 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "281 places sur 300"
+     "279 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
@@ -169,7 +169,7 @@ window.LIVE={
     [
      "5km solo - Foulées des amoureux · 5 km",
      "14 € (ou 12 €)",
-     "45 places sur 100"
+     "43 places sur 100"
     ],
     [
      "5km duo - Foulées des amoureux · 5 km",
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "516 places sur 650"
+     "515 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -349,7 +349,7 @@ window.LIVE={
     [
      "Trail XS des Agriculteurs · 24 km",
      "38 €",
-     "606 places sur 800"
+     "605 places sur 800"
     ],
     [
      "Trail découverte des Agriculteurs · 14 km",
@@ -440,7 +440,7 @@ window.LIVE={
     [
      "La méga salazienne · 55 km",
      "70 € (ou 68 €)",
-     "200 places sur 200"
+     "199 places sur 200"
     ],
     [
      "La Salazienne 31km · 31 km",
@@ -516,7 +516,7 @@ window.LIVE={
     [
      "La Rando de la Crête",
      "15 €, jusqu'au 1er févr.",
-     "125 places sur 200"
+     "127 places sur 200"
     ],
     [
      "Trail de la Crête - Championnat de Trail court 2027",
@@ -547,7 +547,7 @@ window.LIVE={
     [
      "Trail 23 km",
      "30 €, jusqu'au 6 févr.",
-     "534 places sur 600"
+     "536 places sur 600"
     ]
    ],
    "st": "open",
@@ -625,7 +625,7 @@ window.LIVE={
     [
      "RAID 974 EN SOLO",
      "130 €, jusqu'au 21 mars",
-     "299 places sur 350"
+     "298 places sur 350"
     ],
     [
      "RAID 974 EN RELAIS DE 2",
