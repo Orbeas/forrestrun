@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-19T18:54:29.309Z",
+ "updated": "2026-12-20T02:49:56.371Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -13,7 +13,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "58 places sur 300"
+     "57 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "248 places sur 800"
+     "247 places sur 800"
     ]
    ]
   },
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "276 places sur 300"
+     "275 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "322 places sur 400"
+     "319 places sur 400"
     ]
    ]
   },
@@ -143,7 +143,7 @@ window.LIVE={
     [
      "Course des amoureux · 9 km",
      "17 €",
-     "189 places sur 400"
+     "186 places sur 400"
     ]
    ]
   },
@@ -210,7 +210,7 @@ window.LIVE={
     [
      "Trail 5km - BOUT 2027 · 5 km",
      "13 € (ou 11 €)",
-     "224 places sur 350"
+     "223 places sur 350"
     ],
     [
      "Trail 19km - BOUT 2027 · 19 km",
@@ -267,7 +267,7 @@ window.LIVE={
    "st": "open",
    "sl": "jusqu'au 9 mars",
    "p": "dès 16 €",
-   "p2": "14km non licenciés et licenciés loisirs 24 €, 14km licenciés COMP 24 €",
+   "p2": "14km licenciés COMP 24 €, 14km non licenciés et licenciés loisirs 24 €",
    "tx": [
     [
      "8.5km licenciés COMP - Verticale de la Fenêtre · 8,5 km",
@@ -280,14 +280,14 @@ window.LIVE={
      "89 places sur 93"
     ],
     [
-     "14km non licenciés et licenciés loisirs - Verticale de la Fenêtre · 14 km",
-     "24 € (ou 22 €)",
-     "229 places sur 231"
-    ],
-    [
      "14km licenciés COMP - Verticale de la Fenêtre · 14 km",
      "24 € (ou 22 €)",
      "115 places sur 115"
+    ],
+    [
+     "14km non licenciés et licenciés loisirs - Verticale de la Fenêtre · 14 km",
+     "24 € (ou 22 €)",
+     "229 places sur 231"
     ]
    ]
   },
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "507 places sur 650"
+     "505 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -521,12 +521,12 @@ window.LIVE={
     [
      "Trail de la Crête - Championnat de Trail court 2027",
      "28 €, jusqu'au 1er févr.",
-     "160 places sur 200"
+     "159 places sur 200"
     ],
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "168 places sur 500"
+     "166 places sur 500"
     ]
    ],
    "st": "open",
@@ -562,7 +562,7 @@ window.LIVE={
     [
      "10 Km de l'ADH",
      "20 €, jusqu'au 21 févr.",
-     "315 places sur 350"
+     "316 places sur 350"
     ],
     [
      "Semi Marathon",
@@ -583,7 +583,7 @@ window.LIVE={
     [
      "10 Km de l'ADH",
      "20 €, jusqu'au 21 févr.",
-     "315 places sur 350"
+     "316 places sur 350"
     ],
     [
      "Semi Marathon",
@@ -660,12 +660,12 @@ window.LIVE={
     [
      "La Demi-givrée · 50 km",
      "68,50 €, puis 79 € après le 2 avr.",
-     "334 places sur 500"
+     "333 places sur 500"
     ],
     [
      "La Dégivrée · 20 km",
      "33 €",
-     "365 places sur 500"
+     "364 places sur 500"
     ],
     [
      "Le Relais Ultra givré · 85 km · équipe de 3",
@@ -690,7 +690,7 @@ window.LIVE={
     [
      "05 km- Plaine des Palmistes 2027 · 5 km",
      "15 €",
-     "479 places sur 500"
+     "477 places sur 500"
     ],
     [
      "15 KM - Plaine des Palmistes 2027 · 15 km",
@@ -700,7 +700,7 @@ window.LIVE={
     [
      "10 KM- Plaine des Palmistes 2027 · 10 km",
      "30 €",
-     "491 places sur 500"
+     "490 places sur 500"
     ]
    ],
    "p": "dès 15 €",
@@ -745,12 +745,12 @@ window.LIVE={
     [
      "Mega Trail de l'Ouest 2027 · 86 km",
      "115 €",
-     "1 542 places sur 2 000"
+     "1 541 places sur 2 000"
     ],
     [
      "Trail des Petrels 2027 · 52 km",
      "70 €",
-     "1 134 places sur 2 000"
+     "1 133 places sur 2 000"
     ],
     [
      "Trail du Colorado 2027 · 26 km",
@@ -795,7 +795,6 @@ window.LIVE={
   "chrono : ok",
   "alekour : ok",
   "utoi : ok",
-  "échec https://www.topchrono.run/evenements/la-boucle-infernale-2027/ : HTTP 403",
   "topchrono : ok",
   "complets : ok",
   "chronorun : ok"
