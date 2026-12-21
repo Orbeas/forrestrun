@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-21T09:38:20.161Z",
+ "updated": "2026-12-21T09:41:02.947Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -693,7 +693,7 @@ window.LIVE={
     [
      "05 km- Plaine des Palmistes 2027 · 5 km",
      "15 €",
-     "467 places sur 500"
+     "466 places sur 500"
     ],
     [
      "15 KM - Plaine des Palmistes 2027 · 15 km",
