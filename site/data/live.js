@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-21T09:41:02.947Z",
+ "updated": "2026-12-21T10:07:56.773Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -13,7 +13,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "26 places sur 300"
+     "25 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "204 places sur 800"
+     "203 places sur 800"
     ]
    ]
   },
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "270 places sur 300"
+     "269 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "296 places sur 400"
+     "295 places sur 400"
     ]
    ]
   },
@@ -205,7 +205,7 @@ window.LIVE={
     [
      "Rando - BOUT 2027 · 10 km",
      "14 € (ou 12 €)",
-     "64 places sur 150"
+     "62 places sur 150"
     ],
     [
      "Trail 5km - BOUT 2027 · 5 km",
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "457 places sur 650"
+     "449 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -627,7 +627,7 @@ window.LIVE={
     [
      "RAID 974 EN SOLO",
      "130 €, jusqu'au 21 mars",
-     "292 places sur 350"
+     "281 places sur 350"
     ],
     [
      "RAID 974 EN RELAIS DE 2",
@@ -693,7 +693,7 @@ window.LIVE={
     [
      "05 km- Plaine des Palmistes 2027 · 5 km",
      "15 €",
-     "466 places sur 500"
+     "465 places sur 500"
     ],
     [
      "15 KM - Plaine des Palmistes 2027 · 15 km",
