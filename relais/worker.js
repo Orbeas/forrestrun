@@ -207,7 +207,9 @@ async function rroListe() {
       if (y) d = dates.find(x => x.slice(0, 4) === y) || y;
       else { // fichier sans année : dernière édition connue avant la mise en ligne
         const up = m[2] + '-' + m[3] + '-31', prev = dates.filter(x => x <= up).sort().pop();
-        d = prev || String(+m[2] - 1);
+        // 2022/02 = archives reprises lors de la refonte du site ; sinon même année, ou l'année d'avant si mis en ligne en début d'année
+        const ok = prev && (m[2] + m[3] === '202202' || prev.slice(0, 4) === m[2] || (+prev.slice(0, 4) === +m[2] - 1 && +m[3] <= 3));
+        d = ok ? prev : (m[2] + m[3] === '202202' ? String(+m[2] - 1) : m[2]);
       }
       out.push({ u, t, d, page: x.link, f: fn.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ') });
     }
