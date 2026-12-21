@@ -58,6 +58,7 @@ export function spEpreuve(html) {
   else if (/ouverture le/i.test(stTxt + ' ' + per)) { st = 'soon'; opens = dmy(stTxt) || dmy(per); }
   else if (/complet/i.test(stTxt)) st = 'full';
   else if (/fermées|clôturées/i.test(stTxt)) st = 'closed';
+  else if (!stTxt && cap && /S'inscrire/.test(t)) { st = 'open'; const M = /Clôture\s*:?\s*(\d{1,2})(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})/i.exec(t); if (M) until = `${M[3]}-${String(['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'].indexOf(M[2].toLowerCase()) + 1).padStart(2, '0')}-${M[1].padStart(2, '0')}`; }
   const pl = /(\d+) places? restantes?/.exec(stTxt); if (pl) left = +pl[1];
   // tarifs : « Tarif unique35 €33 € » ou « Tarif licencié18 €16 €Tarif non licencié20 €18 € »
   const tz = (t.split('Tarifs')[1] || '').split(/Règlement|Modalités|Fichiers disponibles/)[0].replace(/Dossard jetable/g, '');

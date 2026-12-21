@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-21T09:31:12.897Z",
+ "updated": "2026-12-21T09:34:04.651Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -388,6 +388,8 @@ window.LIVE={
    "reg": "https://www.sportpro.re/courses/02201-trail-des-ananas/",
    "rl": "SportPro",
    "pe": 1,
+   "st": "open",
+   "sl": "jusqu'au 6 avr.",
    "p": "30 €",
    "tx": [
     [
@@ -686,6 +688,7 @@ window.LIVE={
    "rl": "UTOI Inscriptions",
    "pe": 1,
    "st": "open",
+   "sl": "jusqu'au 15 janv.",
    "tx": [
     [
      "05 km- Plaine des Palmistes 2027 · 5 km",
@@ -711,6 +714,7 @@ window.LIVE={
    "rl": "UTOI Inscriptions",
    "pe": 1,
    "st": "open",
+   "sl": "jusqu'au 15 mars",
    "tx": [
     [
      "Ultra Terrestre 2027 · 232,9 km",

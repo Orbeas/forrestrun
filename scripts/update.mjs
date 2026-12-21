@@ -193,6 +193,7 @@ async function utoi() {
     const team = r => r.format === 'RELAY' ? r.relayLegCount : null;
     const o = { reg: 'https://www.utoi-inscriptions.com/courses', rl: 'UTOI Inscriptions', pe: 1 };
     o.st = rs.some(r => r.status === 'OPEN') ? 'open' : rs.every(r => r.status === 'FULL' || r.seatsLeft === 0) ? 'full' : rs.some(r => /SOON|UPCOMING|NOT_OPEN/.test(r.status)) ? 'soon' : undefined;
+    if (o.st === 'open') { const cl = rs.map(r => r.countdown && r.countdown.kind === 'REGISTRATION_CLOSES' && r.countdown.target).filter(Boolean).sort().pop(); if (cl) o.sl = `jusqu'au ${P.frDate(new Date(new Date(cl).getTime() + 4 * 3600e3).toISOString())}`; }
     o.tx = rs.map(r => [`${r.name.trim()} · ${String(+r.distanceKm).replace('.', ',')} km${team(r) ? ` · relais à ${team(r)}` : ''}`, P.eur(r.price / 100) + (team(r) ? ' par équipe' : ''), r.status === 'CLOSED' ? 'fermé' : P.placesTxt(r.seatsLeft, r.publicSeats)]);
     Object.assign(o, pricePhrase(rs.map(r => ({ lab: r.name.trim(), price: r.price / 100, team: team(r) }))));
     const rel = rs.filter(team).map(r => [r.name.trim(), team(r), P.eur(r.price / 100) + ' par équipe']);
