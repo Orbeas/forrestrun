@@ -1960,7 +1960,7 @@ const stTxt=r=>r.st==='open'?'Inscriptions ouvertes':r.st==='full'?'Complet':r.s
 const dleft=s=>Math.round((pd(s)-TODAY)/864e5);
 
 /* ---------- état ---------- */
-let st={t:'all',m:0,ms:new Set(),q:'',ty:'all',ch:false,km:[0,0],dp:[0,0],sel:R.find(r=>r.n.startsWith('Grand Raid')).id};
+let st={t:'all',m:0,ms:new Set(),q:'',ty:'all',ch:false,km:[0,0],dp:[0,0],sel:(R.find(r=>r.no===1)||R[0]).id};
 const KMX=Math.ceil(Math.max(...R.flatMap(r=>r.f.map(f=>f[1])))/10)*10,DPX=Math.ceil(Math.max(...R.flatMap(r=>r.f.map(f=>f[2]||0)))/500)*500;st.km=[0,KMX];st.dp=[0,DPX];
 const fullKm=()=>st.km[0]===0&&st.km[1]===KMX,fullDp=()=>st.dp[0]===0&&st.dp[1]===DPX;
 const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
