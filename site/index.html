@@ -2307,7 +2307,7 @@ async function findResults(y0,y1){const key=meKey();if(!key||!RELAIS()||FIND)ret
   const sc=ME.scan[key]||(ME.scan[key]={ids:[]});const done=new Set(sc.ids),ign=new Set(ME.ign);
   const fn=nrmN(P.fn).split(' ')[0],yb=String(P.by),inY=d=>{const y=+String(d||'').slice(0,4);return y>=y0&&y<=y1};
   FIND={n:0,tot:0,msg:'Liste des épreuves…',stop:false,err:0};renderMsp();
-  const push=f=>{if(ign.has(f.id)||ME.found.some(o=>o.id===f.id&&o.tm===f.tm))return;ME.found.push(f)};
+  const push=f=>{if(ign.has(f.id)||ME.found.some(o=>(o.id===f.id||(o.dt&&o.dt===f.dt))&&o.tm&&o.tm===f.tm))return;ME.found.push(f)};
   const tick=k=>{FIND.n+=k;meSave();if(mspTab==='resultats')renderMsp()};
   const jobs=[];// chaque tâche lit quelques classements
   /* 1. SportPro */

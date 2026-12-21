@@ -44,6 +44,13 @@ async function annee(y) {
     if (/rando|marche|marmay|marmaille|nordique/i.test((c[1] || '') + ' ' + (c[2] || ''))) continue;
     seen.add(m[1]); out.push({ id: m[1], s: m[2], d: c[0] || '', ev: c[1] || '', t: c[2] || '', km: c[3] || '', v: c[4] || '' });
   }
+  // compétitions publiées d'un bloc (une seule épreuve, sans page « épreuve ») : la page de l'évènement porte le classement
+  for (const m of html.matchAll(/<tr[^>]*data-href="resultats\/evenement\/(\d+)-([^/"]+)\/"[^>]*>([\s\S]*?)<\/tr>/g)) {
+    const id = 'e' + m[1]; if (seen.has(id) || KIDS.test(m[2])) continue;
+    const c = [...m[3].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x => strip(x[1]));
+    if (/rando|marche|marmay|marmaille|nordique/i.test((c[1] || '') + ' ' + (c[2] || '')) || /hors r[ée]union/i.test(c[4] || '')) continue;
+    seen.add(id); out.push({ id, s: m[2], d: c[0] || '', ev: c[1] || '', t: c[2] && c[2] !== '—' ? c[2] : (c[1] || ''), km: c[3] || '', v: c[4] || '' });
+  }
   if (!out.length) for (const m of html.matchAll(/resultats\/epreuve\/(\d+)-([^/"]+)\//g)) { if (!seen.has(m[1]) && !KIDS.test(m[2])) { seen.add(m[1]); out.push({ id: m[1], s: m[2] }) } }
   return out;
 }
@@ -51,7 +58,7 @@ async function cherche(ids, nom, slugs) {
   const re = nameRe(nom); if (!re) throw new Error('nom trop court');
   const res = [];
   await Promise.all(ids.map(async (id, k) => {
-    const url = SP + 'resultats/epreuve/' + id + '-' + (slugs[k] || 'x') + '/';
+    const url = SP + (id[0] === 'e' ? 'resultats/evenement/' + id.slice(1) : 'resultats/epreuve/' + id) + '-' + (slugs[k] || 'x') + '/';
     let html;
     try { html = await get(url, 86400 * 30) } catch (e) { res.push({ id, err: String(e.message || e) }); return }
     const title = ((/<title>([^<]*)<\/title>/.exec(html) || [])[1] || '').replace(/ - Courses - Sport PRO.*$/, '').replace(/^Résultats de /, '');
@@ -206,7 +213,7 @@ export default {
         return json({ y, ep: await annee(y) });
       }
       if (url.pathname === '/sportpro/cherche') {
-        const ids = (q.get('ids') || '').split(',').filter(x => /^\d{3,6}$/.test(x)).slice(0, 6);
+        const ids = (q.get('ids') || '').split(',').filter(x => /^e?\d{3,6}$/.test(x)).slice(0, 6);
         const slugs = (q.get('s') || '').split(',').slice(0, 6).map(s => s.replace(/[^\w-]/g, ''));
         if (!ids.length) throw new Error('ids manquants');
         return json({ res: await cherche(ids, q.get('nom') || '', slugs) });
