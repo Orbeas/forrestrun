@@ -10,6 +10,7 @@
  *   GET /chronorun/cherche?ids=1,2&nom=PAYET   -> Chrono Run 974 : lignes des tableaux contenant ce nom
  *   GET /topchrono/liste                       -> Top Chrono : classements PDF des épreuves
  *   GET /randorun/liste                        -> Rando Run OI : classements PDF des épreuves
+ *   GET /livetrail/cherche?nom=PAYET&y0=2024&y1=2026 -> LiveTrail (Grand Raid, UTOI…) : coureurs de ce nom
  *   GET /pdf?u=…                               -> un classement PDF de ces sites (lu ensuite dans le navigateur)
  */
 const UA = 'Forrestrun.re-relais/1.0 (+https://forrestrun.re)';
@@ -202,6 +203,44 @@ async function pdf(u) {
   return new Response(r.body, { headers: { 'Content-Type': 'application/pdf', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=86400' } });
 }
 
+/* ---------- LiveTrail (Grand Raid, UTOI…) : API publique de recherche de coureurs ---------- */
+const LT = 'https://api.v3.livetrail.net/api';
+async function ltTenants() {
+  const seen = new Map();
+  for (const q of ['réunion', 'reunion']) for (const st of ['PAST', 'ONGOING']) {
+    let j; try { j = JSON.parse(await get(LT + '/livetrail/events/search?query=' + encodeURIComponent(q) + '&states=' + st + '&limit=100&order=desc', 86400)) } catch { continue }
+    for (const e of j.events || []) {
+      if (!(e.lat < -20.8 && e.lat > -21.45 && e.lon > 55.15 && e.lon < 55.9)) continue;
+      const nm = String(e.name || e.id).replace(/\s*20\d\d\s*$/, '');
+      const hs = (e.history || []).length ? e.history : [{ year: e.year, url: '' }];
+      for (const h of hs) {
+        const m = /histo\/([\w-]+)/.exec(h.url || ''), t = m ? m[1] : e.id + '_' + h.year;
+        if (!seen.has(t)) seen.set(t, { t, y: +h.year, n: nm, d: String(h.startDate || '').slice(0, 10), url: h.url || '' });
+      }
+    }
+  }
+  return [...seen.values()];
+}
+async function ltCherche(nom, y0, y1) {
+  const re = nameRe(nom); if (!re) throw new Error('nom trop court');
+  const tens = (await ltTenants()).filter(t => t.y >= y0 && t.y <= y1).slice(0, 14), out = [];
+  let budget = 22;
+  await Promise.all(tens.map(async T => {
+    const H = { headers: { 'X-Tenant': T.t, 'User-Agent': UA } };
+    let j; try { const r = await fetch(LT + '/events/search/runners/full?limit=20&page=0&query=' + encodeURIComponent(nom), { ...H, cf: { cacheTtl: 86400 * 7, cacheEverything: true } }); if (!r.ok) return; j = await r.json() } catch { return }
+    const hits = (j.results || []).filter(x => x.type === 'runner' && (re.lastIndex = 0, re.test(String(x.lastName || ''))));
+    if (!hits.length) return;
+    let races = {}; try { const r = await fetch(LT + '/events/races/summaries', { ...H, cf: { cacheTtl: 86400 * 7, cacheEverything: true } }); if (r.ok) (await r.json()).forEach(x => races[x.raceId] = x) } catch { }
+    for (const x of hits) {
+      let d = null; if (budget-- > 0) { try { const r = await fetch(LT + '/events/runners/' + x.bib, { ...H, cf: { cacheTtl: 86400 * 7, cacheEverything: true } }); if (r.ok) d = await r.json() } catch { } }
+      const rc = races[x.raceId] || {}, rk = (d && d.ranking) || {};
+      const base = /v3\.livetrail\.net/.test(T.url) ? T.url.replace(/\/(\d{4})$/, '/fr/$1') + '/runners/' + x.bib : (T.url ? T.url + '/coureur.php?rech=' + x.bib : '');
+      out.push({ t: T.t, y: T.y, ev: T.n, race: rc.fullname || rc.shortname || x.raceId, km: rc.distance ? Math.round(rc.distance / 1000) : '', d: String(rc.startDate || T.d || '').slice(0, 10), fn: x.firstName || '', ln: x.lastName || '', sx: x.sex === 'FEMALE' ? 'F' : x.sex === 'MALE' ? 'H' : '', cat: x.category || '', st: x.status || '', s: d && d.raceTime != null ? d.raceTime : null, rg: rk.scratch || '', rgN: rk.scratchTotal || '', rs: rk.sex || '', rc: rk.category || '', url: base });
+    }
+  }));
+  return out;
+}
+
 export default {
   async fetch(req) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Max-Age': '86400' } });
@@ -222,6 +261,7 @@ export default {
       if (url.pathname === '/dag/cherche') { if (!ids.length) throw new Error('ids manquants'); return json({ res: await dagCherche(ids, q.get('nom') || '') }) }
       if (url.pathname === '/chronorun/liste') return json({ ev: await crListe() });
       if (url.pathname === '/chronorun/cherche') { if (!ids.length) throw new Error('ids manquants'); return json({ res: await crCherche(ids, q.get('nom') || '') }) }
+      if (url.pathname === '/livetrail/cherche') { const y0 = +q.get('y0') || 2017, y1 = +q.get('y1') || 2100; return json({ res: await ltCherche(q.get('nom') || '', y0, y1) }) }
       if (url.pathname === '/topchrono/liste') return json({ ev: await tcListe() });
       if (url.pathname === '/randorun/liste') return json({ ev: await rroListe() });
       if (url.pathname === '/pdf') return await pdf(q.get('u') || '');
