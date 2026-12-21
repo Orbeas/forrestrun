@@ -181,16 +181,35 @@ async function tcListe() {
   return out;
 }
 const RRO = { 'cilaos-women-trail': 'Cilaos Women Trail', 'raid-974-et-semi-raid-974': 'Raid 974', 'cimasarun': 'Cimasarun', 'mafate-trail-tour': 'Mafate Trail Tour', 'trail-des-masters': 'Trail des Masters' };
+// dates des éditions (DUV statistik, ITRA, Trace de Trail, organisateur) ; l'édition en cours est lue sur la page de la course
+const RRODATES = {
+  'Cimasarun': ['2016-08-27', '2017-08-26', '2018-08-25', '2019-08-31', '2022-09-25', '2023-08-26', '2024-08-31', '2025-08-30', '2026-08-29'],
+  'Raid 974': ['2016-06-11', '2017-06-09', '2018-06-16', '2019-07-07', '2022-07-02', '2023-07-01', '2024-06-29', '2025-06-28', '2026-04-18'],
+  'Mafate Trail Tour': ['2016-11-26', '2017-11-25', '2018-12-16', '2019-11-30', '2021-11-27', '2022-11-26', '2023-11-25', '2024-11-30', '2025-11-29', '2026-11-28'],
+  'Cilaos Women Trail': ['2022-05-07', '2024-05-11', '2025-04-26', '2026-06-27'],
+  'Trail des Masters': ['2024-12-15', '2026-12-13'],
+};
+const MOISFR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 async function rroListe() {
   const out = [], seen = new Set();
   let j; try { j = JSON.parse(await get('https://www.randorunoi.com/wp-json/wp/v2/pages?slug=' + Object.keys(RRO).join(',') + '&_fields=slug,link,content', 3600 * 6)) } catch (e) { throw new Error('Rando Run OI injoignable') }
   for (const x of j) {
-    const c = (x.content.rendered || '').replace(/%3A/gi, ':').replace(/%2F/gi, '/');
-    for (const m of c.matchAll(/(https:\/\/www\.randorunoi\.com\/wp-content\/uploads\/(20\d\d)\/\d\d\/([^"'|\s]+?\.pdf))/g)) {
-      const u = m[1]; if (seen.has(u) || !/class|resul|scratch|cwt|cswt|semi|raid|relais|mt|master/i.test(m[3]) || /parcours|reglement|r[eè]glement|plan|profil|horaire|marmaille/i.test(m[3])) continue;
+    const t = RRO[x.slug] || x.slug, raw = x.content.rendered || '';
+    const c = raw.replace(/%3A/gi, ':').replace(/%2F/gi, '/');
+    const dates = (RRODATES[t] || []).slice();
+    const dm = /(\d{1,2})(?:er)?\s+(?:et\s+\d{1,2}\s+)?(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)\s+(20\d\d)/i.exec(raw.replace(/<[^>]+>/g, ' '));
+    if (dm) { const mo = MOISFR.indexOf(dm[2].toLowerCase().replace('fevrier', 'février').replace('aout', 'août').replace('decembre', 'décembre')) + 1; const d = `${dm[3]}-${String(mo).padStart(2, '0')}-${dm[1].padStart(2, '0')}`; if (mo > 0 && !dates.some(x => x.slice(0, 4) === dm[3])) dates.push(d); }
+    for (const m of c.matchAll(/(https:\/\/www\.randorunoi\.com\/wp-content\/uploads\/(20\d\d)\/(\d\d)\/([^"'|\s]+?\.pdf))/g)) {
+      const u = m[1], fn = m[4]; if (seen.has(u) || !/class|resul|scratch|cwt|cswt|semi|raid|relais|mt|master/i.test(fn) || /parcours|reglement|r[eè]glement|plan|profil|horaire|marmaille|bulletin|inscription/i.test(fn)) continue;
       seen.add(u);
-      const fy = /(20\d\d)/.exec(m[3]), y2 = /(?:^|[^0-9])(1[6-9]|2[0-9])(?:[^0-9]|$)/.exec(m[3].replace(/\.pdf$/i, ''));
-      out.push({ u, t: RRO[x.slug] || x.slug, d: fy ? fy[1] : (y2 ? '20' + y2[1] : m[2]), page: x.link, f: m[3].replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ') });
+      const fy = /(20\d\d)/.exec(fn), y2 = /(?:^|[^0-9])(1[6-9]|2[0-9])(?:[^0-9]|$)/.exec(fn.replace(/\.pdf$/i, ''));
+      let y = fy ? fy[1] : (y2 ? '20' + y2[1] : ''), d = '';
+      if (y) d = dates.find(x => x.slice(0, 4) === y) || y;
+      else { // fichier sans année : dernière édition connue avant la mise en ligne
+        const up = m[2] + '-' + m[3] + '-31', prev = dates.filter(x => x <= up).sort().pop();
+        d = prev || String(+m[2] - 1);
+      }
+      out.push({ u, t, d, page: x.link, f: fn.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ') });
     }
   }
   return out;
