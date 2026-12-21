@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-21T09:14:46.886Z",
+ "updated": "2026-12-21T09:31:12.897Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -13,7 +13,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "28 places sur 300"
+     "26 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -67,7 +67,7 @@ window.LIVE={
     [
      "Les Foulées du CFG · 10 km",
      "17 € (ou 15 €)",
-     "1 110 places sur 1 200"
+     "1 109 places sur 1 200"
     ]
    ]
   },
@@ -113,7 +113,7 @@ window.LIVE={
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "297 places sur 400"
+     "296 places sur 400"
     ]
    ]
   },
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "461 places sur 650"
+     "459 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -526,7 +526,7 @@ window.LIVE={
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "158 places sur 500"
+     "157 places sur 500"
     ]
    ],
    "st": "open",
@@ -547,7 +547,7 @@ window.LIVE={
     [
      "Trail 23 km",
      "30 €, jusqu'au 6 févr.",
-     "529 places sur 600"
+     "530 places sur 600"
     ]
    ],
    "st": "open",
@@ -700,7 +700,7 @@ window.LIVE={
     [
      "10 KM- Plaine des Palmistes 2027 · 10 km",
      "30 €",
-     "487 places sur 500"
+     "486 places sur 500"
     ]
    ],
    "p": "dès 15 €",
