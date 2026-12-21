@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-21T09:34:04.651Z",
+ "updated": "2026-12-21T09:38:20.161Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -52,7 +52,7 @@ window.LIVE={
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "205 places sur 800"
+     "204 places sur 800"
     ]
    ]
   },
@@ -82,7 +82,7 @@ window.LIVE={
     [
      "Les Foulées des Berges de la Rivière du Mât Les Bas · 10 km",
      "19 € (ou 17 €)",
-     "367 places sur 500"
+     "366 places sur 500"
     ]
    ]
   },
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "1 012 places sur 1 500"
+     "1 011 places sur 1 500"
     ]
    ]
   },
@@ -307,7 +307,7 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "459 places sur 650"
+     "457 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
@@ -627,7 +627,7 @@ window.LIVE={
     [
      "RAID 974 EN SOLO",
      "130 €, jusqu'au 21 mars",
-     "291 places sur 350"
+     "292 places sur 350"
     ],
     [
      "RAID 974 EN RELAIS DE 2",
