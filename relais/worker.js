@@ -205,10 +205,11 @@ async function pdf(u) {
 
 /* ---------- LiveTrail (Grand Raid, UTOI…) : API publique de recherche de coureurs ---------- */
 const LT = 'https://api.v3.livetrail.net/api';
+let LTERR = [];
 async function ltTenants() {
   const seen = new Map();
   for (const q of ['réunion', 'reunion']) for (const st of ['PAST', 'ONGOING']) {
-    let j; try { j = JSON.parse(await get(LT + '/livetrail/events/search?query=' + encodeURIComponent(q) + '&states=' + st + '&limit=100&order=desc', 86400)) } catch { continue }
+    let j; try { j = JSON.parse(await get(LT + '/livetrail/events/search?query=' + encodeURIComponent(q) + '&states=' + st + '&limit=100&order=desc', 86400)) } catch (e) { LTERR.push(String(e.message || e).slice(0, 160)); continue }
     for (const e of j.events || []) {
       if (!(e.lat < -20.8 && e.lat > -21.45 && e.lon > 55.15 && e.lon < 55.9)) continue;
       const nm = String(e.name || e.id).replace(/\s*20\d\d\s*$/, '');
@@ -223,11 +224,13 @@ async function ltTenants() {
 }
 async function ltCherche(nom, y0, y1) {
   const re = nameRe(nom); if (!re) throw new Error('nom trop court');
-  const tens = (await ltTenants()).filter(t => t.y >= y0 && t.y <= y1).slice(0, 14), out = [];
+  LTERR = [];
+  const all = await ltTenants(), tens = all.filter(t => t.y >= y0 && t.y <= y1).slice(0, 14), out = [];
+  out.tens = all.map(t => t.t);
   let budget = 22;
   await Promise.all(tens.map(async T => {
     const H = { headers: { 'X-Tenant': T.t, 'User-Agent': UA } };
-    let j; try { const r = await fetch(LT + '/events/search/runners/full?limit=20&page=0&query=' + encodeURIComponent(nom), { ...H, cf: { cacheTtl: 86400 * 7, cacheEverything: true } }); if (!r.ok) return; j = await r.json() } catch { return }
+    let j; try { const r = await fetch(LT + '/events/search/runners/full?limit=20&page=0&query=' + encodeURIComponent(nom), { ...H, cf: { cacheTtl: 86400 * 7, cacheEverything: true } }); if (!r.ok) { LTERR.push(T.t + ' ' + r.status); return } j = await r.json() } catch (e) { LTERR.push(T.t + ' ' + e); return }
     const hits = (j.results || []).filter(x => x.type === 'runner' && (re.lastIndex = 0, re.test(String(x.lastName || ''))));
     if (!hits.length) return;
     let races = {}; try { const r = await fetch(LT + '/events/races/summaries', { ...H, cf: { cacheTtl: 86400 * 7, cacheEverything: true } }); if (r.ok) (await r.json()).forEach(x => races[x.raceId] = x) } catch { }
@@ -261,7 +264,7 @@ export default {
       if (url.pathname === '/dag/cherche') { if (!ids.length) throw new Error('ids manquants'); return json({ res: await dagCherche(ids, q.get('nom') || '') }) }
       if (url.pathname === '/chronorun/liste') return json({ ev: await crListe() });
       if (url.pathname === '/chronorun/cherche') { if (!ids.length) throw new Error('ids manquants'); return json({ res: await crCherche(ids, q.get('nom') || '') }) }
-      if (url.pathname === '/livetrail/cherche') { const y0 = +q.get('y0') || 2017, y1 = +q.get('y1') || 2100; return json({ res: await ltCherche(q.get('nom') || '', y0, y1) }) }
+      if (url.pathname === '/livetrail/cherche') { const y0 = +q.get('y0') || 2017, y1 = +q.get('y1') || 2100; const res = await ltCherche(q.get('nom') || '', y0, y1); return json({ res, n: (res.tens || []).length, err: LTERR.slice(0, 8) }) }
       if (url.pathname === '/topchrono/liste') return json({ ev: await tcListe() });
       if (url.pathname === '/randorun/liste') return json({ ev: await rroListe() });
       if (url.pathname === '/pdf') return await pdf(q.get('u') || '');
