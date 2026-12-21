@@ -222,7 +222,7 @@ async function ltTenants() {
   }
   return [...seen.values()];
 }
-async function ltCherche(nom, y0, y1) {
+async function ltCherche(nom, y0, y1, pr) {
   const re = nameRe(nom); if (!re) throw new Error('nom trop court');
   LTERR = [];
   const all = await ltTenants(), tens = all.filter(t => t.y >= y0 && t.y <= y1).slice(0, 14), out = [];
@@ -230,7 +230,8 @@ async function ltCherche(nom, y0, y1) {
   let budget = 22;
   await Promise.all(tens.map(async T => {
     const H = { headers: { 'X-Tenant': T.t, 'User-Agent': UA } };
-    let j; try { const r = await fetch(LT + '/events/search/runners/full?limit=20&page=0&query=' + encodeURIComponent(nom), H); if (!r.ok) { LTERR.push(T.t + ' ' + r.status); return } j = await r.json() } catch (e) { LTERR.push(T.t + ' ' + e); return }
+    const ask = async qq => { const r = await fetch(LT + '/events/search/runners/full?limit=20&page=0&query=' + encodeURIComponent(qq), H); if (!r.ok) { LTERR.push(T.t + ' ' + r.status); return null } return r.json() };
+    let j; try { j = pr ? await ask(pr + ' ' + nom) : null; if (!j || !(j.results || []).length) j = await ask(nom); if (!j) return } catch (e) { LTERR.push(T.t + ' ' + e); return }
     const hits = (j.results || []).filter(x => x.type === 'runner' && (re.lastIndex = 0, re.test(String(x.lastName || ''))));
     if (!hits.length) return;
     let races = {}; try { const r = await fetch(LT + '/events/races/summaries', H); if (r.ok) (await r.json()).forEach(x => races[x.raceId] = x) } catch { }
@@ -264,7 +265,7 @@ export default {
       if (url.pathname === '/dag/cherche') { if (!ids.length) throw new Error('ids manquants'); return json({ res: await dagCherche(ids, q.get('nom') || '') }) }
       if (url.pathname === '/chronorun/liste') return json({ ev: await crListe() });
       if (url.pathname === '/chronorun/cherche') { if (!ids.length) throw new Error('ids manquants'); return json({ res: await crCherche(ids, q.get('nom') || '') }) }
-      if (url.pathname === '/livetrail/cherche') { const y0 = +q.get('y0') || 2017, y1 = +q.get('y1') || 2100; const res = await ltCherche(q.get('nom') || '', y0, y1); return json({ res, n: (res.tens || []).length, err: LTERR.slice(0, 8) }) }
+      if (url.pathname === '/livetrail/cherche') { const y0 = +q.get('y0') || 2017, y1 = +q.get('y1') || 2100; const res = await ltCherche(q.get('nom') || '', y0, y1, (q.get('pr') || '').slice(0, 40)); return json({ res, n: (res.tens || []).length, err: LTERR.slice(0, 8) }) }
       if (url.pathname === '/topchrono/liste') return json({ ev: await tcListe() });
       if (url.pathname === '/randorun/liste') return json({ ev: await rroListe() });
       if (url.pathname === '/pdf') return await pdf(q.get('u') || '');
