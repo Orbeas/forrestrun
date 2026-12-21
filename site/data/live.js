@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-21T10:15:37.575Z",
+ "updated": "2026-12-21T10:26:40.863Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -13,7 +13,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "25 places sur 300"
+     "24 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -113,7 +113,7 @@ window.LIVE={
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "295 places sur 400"
+     "294 places sur 400"
     ]
    ]
   },
@@ -307,12 +307,12 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "449 places sur 650"
+     "447 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "666 places sur 700"
+     "665 places sur 700"
     ]
    ]
   },
@@ -349,7 +349,7 @@ window.LIVE={
     [
      "Trail XS des Agriculteurs · 24 km",
      "38 €",
-     "585 places sur 800"
+     "584 places sur 800"
     ],
     [
      "Trail découverte des Agriculteurs · 14 km",
@@ -528,7 +528,7 @@ window.LIVE={
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "157 places sur 500"
+     "158 places sur 500"
     ]
    ],
    "st": "open",
