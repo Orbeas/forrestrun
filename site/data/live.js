@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-24T02:58:13.999Z",
+ "updated": "2026-12-25T02:58:24.584Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -12,7 +12,7 @@ window.LIVE={
     [
      "ATP Urban Trail · 10 km",
      "20 €",
-     "18 places sur 300"
+     "16 places sur 300"
     ],
     [
      "Rando - ATP Urban Trail · 5 km",
@@ -31,7 +31,7 @@ window.LIVE={
     [
      "Relais du volcan · 2,5 km",
      "—",
-     "339 places sur 490"
+     "336 places sur 490"
     ]
    ]
   },
@@ -46,12 +46,12 @@ window.LIVE={
     [
      "Rando de la côte ouest · 12 km",
      "25 € (ou 23 €)",
-     "38 places sur 200"
+     "39 places sur 200"
     ],
     [
      "Foulées de la côte ouest · 25 km",
      "35 € (ou 33 €)",
-     "128 places sur 800"
+     "119 places sur 800"
     ]
    ]
   },
@@ -66,7 +66,7 @@ window.LIVE={
     [
      "Les Foulées du CFG · 10 km",
      "17 € (ou 15 €)",
-     "1 101 places sur 1 200"
+     "1 100 places sur 1 200"
     ]
    ]
   },
@@ -81,7 +81,7 @@ window.LIVE={
     [
      "Les Foulées des Berges de la Rivière du Mât Les Bas · 10 km",
      "19 € (ou 17 €)",
-     "334 places sur 500"
+     "329 places sur 500"
     ]
    ]
   },
@@ -107,12 +107,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "231 places sur 300"
+     "224 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "261 places sur 400"
+     "252 places sur 400"
     ]
    ]
   },
@@ -127,7 +127,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "975 places sur 1 500"
+     "960 places sur 1 500"
     ]
    ]
   },
@@ -142,7 +142,7 @@ window.LIVE={
     [
      "Course des amoureux · 9 km",
      "17 €",
-     "90 places sur 400"
+     "79 places sur 400"
     ]
    ]
   },
@@ -163,7 +163,7 @@ window.LIVE={
     [
      "10km solo - Foulées des amoureux · 10 km",
      "19 € (ou 17 €)",
-     "49 places sur 100"
+     "48 places sur 100"
     ],
     [
      "5km duo - Foulées des amoureux · 5 km",
@@ -173,7 +173,7 @@ window.LIVE={
     [
      "5km solo - Foulées des amoureux · 5 km",
      "14 € (ou 12 €)",
-     "29 places sur 100"
+     "28 places sur 100"
     ]
    ]
   },
@@ -214,7 +214,7 @@ window.LIVE={
     [
      "Trail 19km - BOUT 2027 · 19 km",
      "26 € (ou 24 €)",
-     "342 places sur 500"
+     "339 places sur 500"
     ]
    ]
   },
@@ -230,12 +230,12 @@ window.LIVE={
     [
      "5km - Les foulées de la Plaine des Palmistes · 5 km",
      "12 € (ou 10 €)",
-     "259 places sur 300"
+     "257 places sur 300"
     ],
     [
      "10km - Les foulées de la Plaine des Palmistes · 10 km",
      "15 € (ou 13 €)",
-     "245 places sur 300"
+     "243 places sur 300"
     ]
    ]
   },
@@ -248,14 +248,14 @@ window.LIVE={
    "p": "25 €",
    "tx": [
     [
-     "Rando - Foulées de la pointe · 7 km",
-     "15 € (ou 13 €)",
-     "165 places sur 200"
-    ],
-    [
      "16km - Foulées de la pointe · 16 km",
      "25 € (ou 23 €)",
-     "334 places sur 400"
+     "333 places sur 400"
+    ],
+    [
+     "Rando - Foulées de la pointe · 7 km",
+     "15 € (ou 13 €)",
+     "162 places sur 200"
     ]
    ]
   },
@@ -269,24 +269,24 @@ window.LIVE={
    "p2": "14km licenciés COMP 24 €, 14km non licenciés et licenciés loisirs 24 €",
    "tx": [
     [
-     "8.5km non licenciés et licenciés LOISR - Verticale de la Fenêtre · 8,5 km",
-     "16 € (ou 14 €)",
-     "89 places sur 93"
-    ],
-    [
      "8.5km licenciés COMP - Verticale de la Fenêtre · 8,5 km",
      "16 € (ou 14 €)",
      "66 places sur 67"
     ],
     [
+     "8.5km non licenciés et licenciés LOISR - Verticale de la Fenêtre · 8,5 km",
+     "16 € (ou 14 €)",
+     "88 places sur 93"
+    ],
+    [
      "14km licenciés COMP - Verticale de la Fenêtre · 14 km",
      "24 € (ou 22 €)",
-     "112 places sur 115"
+     "111 places sur 115"
     ],
     [
      "14km non licenciés et licenciés loisirs - Verticale de la Fenêtre · 14 km",
      "24 € (ou 22 €)",
-     "223 places sur 231"
+     "222 places sur 231"
     ]
    ]
   },
@@ -306,12 +306,12 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "351 places sur 650"
+     "331 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "619 places sur 700"
+     "614 places sur 700"
     ]
    ]
   },
@@ -327,7 +327,7 @@ window.LIVE={
     [
      "5km de Saint-André · 5 km",
      "15 € (ou 13 €)",
-     "287 places sur 300"
+     "286 places sur 300"
     ],
     [
      "10km de Saint-André · 10 km",
@@ -348,17 +348,17 @@ window.LIVE={
     [
      "Trail XS des Agriculteurs · 24 km",
      "38 €",
-     "567 places sur 800"
+     "559 places sur 800"
     ],
     [
      "Trail découverte des Agriculteurs · 14 km",
      "25 €",
-     "256 places sur 400"
+     "254 places sur 400"
     ],
     [
      "Rando des Agriculteurs · 10 km",
      "16 €",
-     "210 places sur 300"
+     "209 places sur 300"
     ]
    ]
   },
@@ -392,14 +392,14 @@ window.LIVE={
    "p2": "La Ronde de Cilaos 25 €",
    "tx": [
     [
+     "La Ronde de Cilaos · 15 km",
+     "25 € (ou 23 €)",
+     "287 places sur 300"
+    ],
+    [
      "Résident de Cilaos - La Ronde de Cilaos · 15 km",
      "23 € (ou 21 €)",
      "100 places sur 100"
-    ],
-    [
-     "La Ronde de Cilaos · 15 km",
-     "25 € (ou 23 €)",
-     "288 places sur 300"
     ]
    ]
   },
@@ -415,12 +415,12 @@ window.LIVE={
     [
      "Le Petit D'Tour - 45km · 45 km",
      "55 € (ou 53 €)",
-     "393 places sur 400"
+     "390 places sur 400"
     ],
     [
      "Camelia Raid · 25 km",
      "30 € (ou 28 €)",
-     "290 places sur 300"
+     "287 places sur 300"
     ],
     [
      "Le Grand D'Tour - 70km · 70 km",
@@ -446,7 +446,7 @@ window.LIVE={
     [
      "La Salazienne 31km · 31 km",
      "50 € (ou 48 €)",
-     "594 places sur 600"
+     "592 places sur 600"
     ],
     [
      "La Mini-salazienne 20km · 20 km",
@@ -493,7 +493,7 @@ window.LIVE={
     [
      "La Rando des Photographes · 14 km",
      "20 € (ou 18 €)",
-     "300 places sur 300"
+     "273 places sur 300"
     ],
     [
      "La Marche des Séniors des Photographes · 6 km",
@@ -517,7 +517,7 @@ window.LIVE={
     [
      "La Rando de la Crête",
      "15 €, jusqu'au 1er févr.",
-     "109 places sur 200"
+     "106 places sur 200"
     ],
     [
      "Trail de la Crête - Championnat de Trail court 2027",
@@ -527,7 +527,7 @@ window.LIVE={
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "106 places sur 500"
+     "93 places sur 500"
     ]
    ],
    "st": "open",
@@ -563,12 +563,12 @@ window.LIVE={
     [
      "10 Km de l'ADH",
      "20 €, jusqu'au 21 févr.",
-     "312 places sur 350"
+     "309 places sur 350"
     ],
     [
      "Semi Marathon",
      "30 €, jusqu'au 21 févr.",
-     "322 places sur 350"
+     "319 places sur 350"
     ]
    ],
    "st": "open",
@@ -584,12 +584,12 @@ window.LIVE={
     [
      "10 Km de l'ADH",
      "20 €, jusqu'au 21 févr.",
-     "312 places sur 350"
+     "309 places sur 350"
     ],
     [
      "Semi Marathon",
      "30 €, jusqu'au 21 févr.",
-     "322 places sur 350"
+     "319 places sur 350"
     ]
    ],
    "st": "open",
@@ -626,7 +626,7 @@ window.LIVE={
     [
      "RAID 974 EN SOLO",
      "130 €, jusqu'au 21 mars",
-     "285 places sur 350"
+     "283 places sur 350"
     ],
     [
      "RAID 974 EN RELAIS DE 2",
@@ -636,7 +636,7 @@ window.LIVE={
     [
      "SEMI-RAID 974 EN SOLO",
      "65 €, jusqu'au 21 mars",
-     "525 places sur 600"
+     "520 places sur 600"
     ]
    ],
    "st": "open",
@@ -671,7 +671,7 @@ window.LIVE={
     [
      "La Demi-givrée · 50 km",
      "68,50 €, puis 79 € après le 2 avr.",
-     "329 places sur 500"
+     "327 places sur 500"
     ],
     [
      "La Dégivrée · 20 km",
@@ -697,12 +697,12 @@ window.LIVE={
     [
      "15 KM - Plaine des Palmistes 2027 · 15 km",
      "40 €",
-     "483 places sur 500"
+     "480 places sur 500"
     ],
     [
      "10 KM- Plaine des Palmistes 2027 · 10 km",
      "30 €",
-     "483 places sur 500"
+     "482 places sur 500"
     ]
    ],
    "p": "dès 15 €",
@@ -738,7 +738,7 @@ window.LIVE={
     [
      "Speed'Goat 2027 · 134 km",
      "170 €",
-     "661 places sur 1 000"
+     "659 places sur 1 000"
     ],
     [
      "Mega Trail de l'Ouest relais · 86 km · relais à 3",
@@ -753,12 +753,12 @@ window.LIVE={
     [
      "Trail des Petrels 2027 · 52 km",
      "70 €",
-     "1 107 places sur 2 000"
+     "1 104 places sur 2 000"
     ],
     [
      "Trail du Colorado 2027 · 26 km",
      "40 €",
-     "1 586 places sur 2 000"
+     "1 584 places sur 2 000"
     ]
    ],
    "p": "dès 40 €",
