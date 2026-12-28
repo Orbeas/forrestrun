@@ -1913,6 +1913,9 @@ const X4={
 "Semi-marathon de l'ADH":{tx:[["Semi-marathon","30 €","330 places"],["10 km","20 €","318 places"]]},
 "10 km de l'ADH":{tx:[["10 km","20 €","318 places"],["Semi-marathon","30 €","330 places"]]},
 "Cap Volcan":{st:'soon',sd:null,sl:'ouverture à venir sur Chrono Run 974',i:'À venir sur Chrono Run 974'},
+"L'Austral":{st:'soon',sd:null,sl:'ouverture à venir sur Chrono Run 974',i:'À venir sur Chrono Run 974'},
+"Mamz'Elles Run":{reg:'https://chronorun974.re/courses-2/',rl:'Chrono Run 974',st:'soon',sd:null,sl:'ouverture à venir sur Chrono Run 974',i:'À venir sur Chrono Run 974'},
+"Trail Griffes du Diable Only In":{reg:'https://in.njuko.com/trail-100-piton-de-la-fournaise-griffe-du-diable-20271795585775760/',rl:'Njuko',st:'open',sl:'sur Njuko',p:'dès 30 €',p2:'16 km 30 €, 27 km 40 €',pe:1,f:[["27 km",27],["16 km",16]]},
 "Verticale de la Fenêtre aux Makes":{reg:'https://www.sportpro.re/courses/02215-verticale-de-la-fenetre-championnat-de-montagne-/',rl:'SportPro',st:'open',sd:null,sl:"jusqu'au 9 mars",p:'16 €',p2:'14 km 24 €',pe:1,tx:[["8,5 km · 923 m D+","16 € (ou 14 €)","159 places sur 160"],["14 km · 1 300 m D+","24 € (ou 22 €)","345 places sur 346"]]},
 "Nocturne de Saint-Paul":{reg:'https://www.sportpro.re/courses/02218-10km-nocturne-de-saint-paul-championnat-de-la-reunion/',rl:'SportPro',st:'open',sl:"jusqu'au 17 mars",p:'18 €',p2:'20 € sans licence',pe:1,tx:[["10 km (championnat de La Réunion)","18 € licencié, 20 € non licencié","1 331 places sur 1 350"]]},
 "Foulées nocturnes de la Saint-Jo":{p2:'rando 10 €',tx:[["10 km","15 €","ouverture à venir"],["Rando nocturne","10 €","ouverture à venir"]]},
@@ -1948,7 +1951,7 @@ const X5={"ATP Urban Trail":{"reg":"https://www.sportpro.re/courses/02205-atp-ur
 for(const k in X5)X[k]=Object.assign({},X[k]||{},X5[k]);
 
 /* données du jour (site autonome : data/live.js, régénéré chaque nuit) */
-const LIVED=window.LIVE&&LIVE.updated?new Date(LIVE.updated).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}):null;
+const LIVED=window.LIVE&&LIVE.updated?(d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Indian/Reunion'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Indian/Reunion'}).replace(':',' h '))(new Date(LIVE.updated)):null;
 if(window.LIVE&&LIVE.races)for(const k in LIVE.races)X[k]=Object.assign({},X[k]||{},LIVE.races[k],{txd:LIVED});
 
 function elev(g){let u=0,d=0,ref=g.pts[0][2];const up=[0],dn=[0];for(let i=1;i<g.pts.length;i++){const z=g.pts[i][2],dz=z-ref;if(dz>=4){u+=dz;ref=z}else if(dz<=-4){d-=dz;ref=z}up.push(u);dn.push(d)}
