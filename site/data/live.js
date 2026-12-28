@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-28T10:22:21.246Z",
+ "updated": "2026-12-28T10:29:04.062Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "927 places sur 1 500"
+     "926 places sur 1 500"
     ]
    ]
   },
@@ -569,7 +569,7 @@ window.LIVE={
     [
      "Semi Marathon",
      "30 €, jusqu'au 21 févr.",
-     "317 places sur 350"
+     "315 places sur 350"
     ]
    ],
    "st": "open",
@@ -590,7 +590,7 @@ window.LIVE={
     [
      "Semi Marathon",
      "30 €, jusqu'au 21 févr.",
-     "317 places sur 350"
+     "315 places sur 350"
     ]
    ],
    "st": "open",
@@ -714,51 +714,51 @@ window.LIVE={
    "rl": "UTOI Inscriptions",
    "pe": 1,
    "st": "open",
-   "sl": "jusqu'au 15 mars",
+   "sl": "clôture entre le 15 févr. et le 15 mars selon l'épreuve",
    "tx": [
     [
      "Ultra Terrestre 2027 · 232,9 km",
-     "280 €",
+     "280 €, jusqu'au 15 févr.",
      "175 places sur 500"
     ],
     [
      "Ultra Trail des Géants 2027 Relai · 173,75 km · relais à 6",
-     "380 € par équipe",
+     "380 € par équipe, jusqu'au 15 févr.",
      "819 places sur 900"
     ],
     [
      "Ultra Trail des Géants 2027 · 173,75 km",
-     "195 €",
+     "195 €, jusqu'au 15 févr.",
      "188 places sur 300"
     ],
     [
      "Speed'Goat 2027 Duo · 134 km · relais à 2",
-     "300 € par équipe",
+     "300 € par équipe, jusqu'au 15 févr.",
      "491 places sur 500"
     ],
     [
      "Speed'Goat 2027 · 134 km",
-     "170 €",
+     "170 €, jusqu'au 15 févr.",
      "658 places sur 1 000"
     ],
     [
      "Mega Trail de l'Ouest relais · 86 km · relais à 3",
-     "140 € par équipe",
+     "140 € par équipe, jusqu'au 15 mars",
      "493 places sur 500"
     ],
     [
      "Mega Trail de l'Ouest 2027 · 86 km",
-     "115 €",
+     "115 €, jusqu'au 15 févr.",
      "1 527 places sur 2 000"
     ],
     [
      "Trail des Petrels 2027 · 52 km",
-     "70 €",
+     "70 €, jusqu'au 15 mars",
      "1 092 places sur 2 000"
     ],
     [
      "Trail du Colorado 2027 · 26 km",
-     "40 €",
+     "40 €, jusqu'au 15 mars",
      "1 577 places sur 2 000"
     ]
    ],
