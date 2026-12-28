@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-28T08:51:39.272Z",
+ "updated": "2026-12-28T09:08:16.454Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -67,7 +67,7 @@ window.LIVE={
     [
      "Les Foulées du CFG · 10 km",
      "17 € (ou 15 €)",
-     "1 092 places sur 1 200"
+     "1 091 places sur 1 200"
     ]
    ]
   },
@@ -82,7 +82,7 @@ window.LIVE={
     [
      "Les Foulées des Berges de la Rivière du Mât Les Bas · 10 km",
      "19 € (ou 17 €)",
-     "278 places sur 500"
+     "277 places sur 500"
     ]
    ]
   },
@@ -143,7 +143,7 @@ window.LIVE={
     [
      "Course des amoureux · 9 km",
      "17 €",
-     "47 places sur 400"
+     "43 places sur 400"
     ]
    ]
   },
@@ -236,7 +236,7 @@ window.LIVE={
     [
      "10km - Les foulées de la Plaine des Palmistes · 10 km",
      "15 € (ou 13 €)",
-     "230 places sur 300"
+     "229 places sur 300"
     ]
    ]
   },
@@ -307,12 +307,12 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "254 places sur 650"
+     "253 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "565 places sur 700"
+     "564 places sur 700"
     ]
    ]
   },
@@ -416,7 +416,7 @@ window.LIVE={
     [
      "Le Petit D'Tour - 45km · 45 km",
      "55 € (ou 53 €)",
-     "381 places sur 400"
+     "380 places sur 400"
     ],
     [
      "Camelia Raid · 25 km",
@@ -703,7 +703,7 @@ window.LIVE={
     [
      "10 KM- Plaine des Palmistes 2027 · 10 km",
      "30 €",
-     "478 places sur 500"
+     "477 places sur 500"
     ]
    ],
    "p": "dès 15 €",
