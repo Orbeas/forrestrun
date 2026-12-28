@@ -1,6 +1,6 @@
 /* Généré automatiquement par scripts/update.mjs, ne pas modifier à la main */
 window.LIVE={
- "updated": "2026-12-28T09:08:16.454Z",
+ "updated": "2026-12-28T10:22:21.246Z",
  "races": {
   "ATP Urban Trail": {
    "reg": "https://www.sportpro.re/courses/02205-atp-urban-trail/",
@@ -67,7 +67,7 @@ window.LIVE={
     [
      "Les Foulées du CFG · 10 km",
      "17 € (ou 15 €)",
-     "1 091 places sur 1 200"
+     "1 090 places sur 1 200"
     ]
    ]
   },
@@ -82,7 +82,7 @@ window.LIVE={
     [
      "Les Foulées des Berges de la Rivière du Mât Les Bas · 10 km",
      "19 € (ou 17 €)",
-     "277 places sur 500"
+     "275 places sur 500"
     ]
    ]
   },
@@ -98,7 +98,7 @@ window.LIVE={
     [
      "2018-2020 - 1km - La Foulée Nocturne de l’Entre-Deux · 1 km",
      "6 € (ou 4 €)",
-     "53 places sur 60"
+     "51 places sur 60"
     ],
     [
      "2014-2017 - 2km - La Foulée Nocturne de l’Entre-Deux · 2 km",
@@ -108,12 +108,12 @@ window.LIVE={
     [
      "5 km - La Foulée Nocturne de l’Entre-Deux · 5 km",
      "12 € (ou 10 €)",
-     "210 places sur 300"
+     "208 places sur 300"
     ],
     [
      "10 km - La Foulée Nocturne de l’Entre-Deux · 10 km",
      "18 € (ou 16 €)",
-     "209 places sur 400"
+     "207 places sur 400"
     ]
    ]
   },
@@ -128,7 +128,7 @@ window.LIVE={
     [
      "Festi Trail de Saint-Leu · 25 km",
      "35 € (ou 33 €)",
-     "928 places sur 1 500"
+     "927 places sur 1 500"
     ]
    ]
   },
@@ -210,12 +210,12 @@ window.LIVE={
     [
      "Trail 5km - BOUT 2027 · 5 km",
      "13 € (ou 11 €)",
-     "189 places sur 350"
+     "188 places sur 350"
     ],
     [
      "Trail 19km - BOUT 2027 · 19 km",
      "26 € (ou 24 €)",
-     "323 places sur 500"
+     "322 places sur 500"
     ]
    ]
   },
@@ -236,7 +236,7 @@ window.LIVE={
     [
      "10km - Les foulées de la Plaine des Palmistes · 10 km",
      "15 € (ou 13 €)",
-     "229 places sur 300"
+     "228 places sur 300"
     ]
    ]
   },
@@ -307,12 +307,12 @@ window.LIVE={
     [
      "Non Licenciés et Licenciés LOISR - 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "253 places sur 650"
+     "252 places sur 650"
     ],
     [
      "Licenciés COMP - Championnat 10km nocturne de Saint Paul · 10 km",
      "licencié 18 € (ou 16 €), non licencié 20 € (ou 18 €)",
-     "564 places sur 700"
+     "563 places sur 700"
     ]
    ]
   },
@@ -359,7 +359,7 @@ window.LIVE={
     [
      "Rando des Agriculteurs · 10 km",
      "16 €",
-     "202 places sur 300"
+     "201 places sur 300"
     ]
    ]
   },
@@ -416,7 +416,7 @@ window.LIVE={
     [
      "Le Petit D'Tour - 45km · 45 km",
      "55 € (ou 53 €)",
-     "380 places sur 400"
+     "379 places sur 400"
     ],
     [
      "Camelia Raid · 25 km",
@@ -452,7 +452,7 @@ window.LIVE={
     [
      "La Mini-salazienne 20km · 20 km",
      "40 € (ou 38 €)",
-     "293 places sur 300"
+     "292 places sur 300"
     ]
    ]
   },
@@ -489,12 +489,12 @@ window.LIVE={
     [
      "Le Trail des Photographes · 22 km",
      "30 € (ou 28 €)",
-     "970 places sur 1 000"
+     "969 places sur 1 000"
     ],
     [
      "La Rando des Photographes · 14 km",
      "20 € (ou 18 €)",
-     "271 places sur 300"
+     "270 places sur 300"
     ],
     [
      "La Marche des Séniors des Photographes · 6 km",
@@ -528,7 +528,7 @@ window.LIVE={
     [
      "Trail de la Crête - Open",
      "30 €, jusqu'au 1er févr.",
-     "76 places sur 500"
+     "75 places sur 500"
     ]
    ],
    "st": "open",
@@ -693,7 +693,7 @@ window.LIVE={
     [
      "05 km- Plaine des Palmistes 2027 · 5 km",
      "15 €",
-     "440 places sur 500"
+     "441 places sur 500"
     ],
     [
      "15 KM - Plaine des Palmistes 2027 · 15 km",
@@ -749,7 +749,7 @@ window.LIVE={
     [
      "Mega Trail de l'Ouest 2027 · 86 km",
      "115 €",
-     "1 528 places sur 2 000"
+     "1 527 places sur 2 000"
     ],
     [
      "Trail des Petrels 2027 · 52 km",
